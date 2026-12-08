@@ -31,3 +31,21 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local code knowledge graph ###
+.springgraph/
+tools/springgraph/node_modules/
+
+### Upgrade verification runtime ###
+frontend/node_modules/
+tools/upgrade/__pycache__/
+.playwright-cli/
+output/
+/jmeter.log
+
+### Local agent instructions & private host notes ###
+.codex/
+.interview/
+AGENTS.md
+docs/升级优化/07-服务器部署与访问.md
+docs/升级优化/暂停交接.md

@@ -1,0 +1,140 @@
+# Isolated benchmark DB and ports; no dependency on the business environment.
+name: hmdp-benchmark
+services:
+  mysql:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password --sql-mode=NO_ENGINE_SUBSTITUTION
+      --server-id=1 --log-bin=mysql-bin --binlog-format=ROW --binlog-row-image=FULL
+      --binlog-expire-logs-seconds=604800
+    environment:
+      MYSQL_ROOT_PASSWORD: benchmark_only
+      MYSQL_DATABASE: hmdp_benchmark
+    volumes:
+    - mysql-data:/var/lib/mysql
+    - ../src/main/resources/db/hmdp.sql:/docker-entrypoint-initdb.d/01-base.sql:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent
+      interval: 5s
+      timeout: 3s
+      retries: 60
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --appendfsync always
+    volumes:
+    - redis-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  memcached:
+    image: memcached:1.6-alpine
+    command:
+    - memcached
+    - -m
+    - '64'
+    - -I
+    - 2m
+  java:
+    image: maven:3.9-eclipse-temurin-8
+    working_dir: /workspace
+    command:
+    - java
+    - -Xms256m
+    - -Xmx512m
+    - -XX:+PrintGCDetails
+    - -XX:+PrintGCDateStamps
+    - -Xloggc:/evidence/gc.log
+    - -jar
+    - ${HMDP_BENCH_JAR:-target/hm-dianping-0.0.1-SNAPSHOT.jar}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: benchmark_only
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: '6379'
+      SPRING_REDIS_PASSWORD: ''
+      HMDP_CACHE_MODE: ${HMDP_CACHE_MODE:-local-redis}
+      HMDP_MEMCACHE_ENABLED: 'true'
+      HMDP_MEMCACHE_HOST: memcached
+      HMDP_CDC_ENABLED: 'false'
+      HMDP_MQ_ENABLED: 'false'
+      HMDP_ANALYTICS_ENABLED: 'false'
+      HMDP_EXPERIENCE_ENABLED: 'true'
+      CITYLENS_RELIABILITY_SCHEDULING_ENABLED: 'false'
+      CITYLENS_CATALOG_ADMIN_IDS: '980001'
+      HMDP_MONITOR_TOKEN: ${HMDP_BENCH_MONITOR_TOKEN:?set benchmark monitor token}
+      LOGGING_LEVEL_COM_HMDP: info
+      HMDP_UPLOAD_DIR: /uploads
+    ports:
+    - 127.0.0.1:${HMDP_BENCH_PORT1:-18081}:8081
+    volumes:
+    - ..:/workspace:ro
+    - ${HMDP_BENCH_OUTPUT:?set benchmark output}/java1:/evidence
+    - uploads:/uploads
+    cpus: 2
+    mem_limit: 768m
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      memcached:
+        condition: service_started
+  java2:
+    image: maven:3.9-eclipse-temurin-8
+    working_dir: /workspace
+    command:
+    - java
+    - -Xms256m
+    - -Xmx512m
+    - -XX:+PrintGCDetails
+    - -XX:+PrintGCDateStamps
+    - -Xloggc:/evidence/gc.log
+    - -jar
+    - ${HMDP_BENCH_JAR:-target/hm-dianping-0.0.1-SNAPSHOT.jar}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false&serverTimezone=UTC&characterEncoding=utf8
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: benchmark_only
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: '6379'
+      SPRING_REDIS_PASSWORD: ''
+      HMDP_CACHE_MODE: ${HMDP_CACHE_MODE:-local-redis}
+      HMDP_MEMCACHE_ENABLED: 'true'
+      HMDP_MEMCACHE_HOST: memcached
+      HMDP_CDC_ENABLED: 'false'
+      HMDP_MQ_ENABLED: 'false'
+      HMDP_ANALYTICS_ENABLED: 'false'
+      HMDP_EXPERIENCE_ENABLED: 'true'
+      CITYLENS_RELIABILITY_SCHEDULING_ENABLED: 'false'
+      CITYLENS_CATALOG_ADMIN_IDS: '980001'
+      HMDP_MONITOR_TOKEN: ${HMDP_BENCH_MONITOR_TOKEN:?set benchmark monitor token}
+      LOGGING_LEVEL_COM_HMDP: info
+      HMDP_UPLOAD_DIR: /uploads
+    ports:
+    - 127.0.0.1:${HMDP_BENCH_PORT2:-18082}:8081
+    volumes:
+    - ..:/workspace:ro
+    - ${HMDP_BENCH_OUTPUT:?set benchmark output}/java2:/evidence
+    - uploads:/uploads
+    cpus: 2
+    mem_limit: 768m
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      memcached:
+        condition: service_started
+    profiles:
+    - dual
+volumes:
+  mysql-data: null
+  redis-data: null
+  uploads: null

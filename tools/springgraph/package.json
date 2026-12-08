@@ -1,0 +1,13 @@
+{
+  "name": "hm-dianping-code-learning",
+  "private": true,
+  "scripts": {
+    "setup": "pwsh -NoProfile -ExecutionPolicy Bypass -File setup.ps1",
+    "index": "node run.mjs index",
+    "web": "node run.mjs web",
+    "start": "node run.mjs start",
+    "stop": "node run.mjs stop",
+    "status": "node run.mjs status",
+    "verify": "node verify.mjs"
+  }
+}
