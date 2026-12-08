@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.cache.CacheCdcIntegrationTest" time="24.023" tests="3" errors="0" skipped="0" failures="0"><testcase name="externalSqlWarmsCurrentValueAndMakesOldMemcacheNamespaceUnreachable" classname="com.hmdp.cache.CacheCdcIntegrationTest" time="7.208" /><testcase name="voucherMoveInvalidatesBothShopAggregates" classname="com.hmdp.cache.CacheCdcIntegrationTest" time="2.109" /><testcase name="clientReconnectResumesAndProcessesSubsequentChange" classname="com.hmdp.cache.CacheCdcIntegrationTest" time="2.334" /></testsuite>

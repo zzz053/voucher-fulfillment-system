@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.MapperArchitectureTest" time="1.511" tests="3" errors="0" skipped="0" failures="0"><testcase name="productionDatabaseAccessUsesMappersAndControllersDependOnServices" classname="com.hmdp.MapperArchitectureTest" time="0.557" /><testcase name="mapperXmlStatementsBindDeclaredParametersInsteadOfConcatenatingSql" classname="com.hmdp.MapperArchitectureTest" time="0.496" /><testcase name="emptyLikeBatchCannotProduceInvalidInClause" classname="com.hmdp.MapperArchitectureTest" time="0.458" /></testsuite>

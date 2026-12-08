@@ -1,0 +1,18 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/hydrate/hmdp-bench-20261208/runs/20261208-srv-cache-core-steady/redis-mixed-n2-c32-r3/plan.jmx
+Starting standalone test @ 2026 Dec 8 18:43:15 CST (1796726595849)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+Warning: Nashorn engine is planned to be removed from a future JDK release
+summary +  12431 in 00:00:14 =  917.7/s Avg:    27 Min:     1 Max:   190 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary +  76199 in 00:00:30 = 2540.1/s Avg:    12 Min:     0 Max:   103 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary =  88630 in 00:00:44 = 2035.3/s Avg:    14 Min:     0 Max:   190 Err:     0 (0.00%)
+summary +  95078 in 00:00:30 = 3169.3/s Avg:     9 Min:     0 Max:    90 Err:     0 (0.00%) Active: 32 Started: 32 Finished: 0
+summary = 183708 in 00:01:14 = 2497.9/s Avg:    11 Min:     0 Max:   190 Err:     0 (0.00%)
+summary +  31354 in 00:00:09 = 3675.7/s Avg:     8 Min:     0 Max:    86 Err:     0 (0.00%) Active: 0 Started: 32 Finished: 32
+summary = 215062 in 00:01:22 = 2620.2/s Avg:    11 Min:     0 Max:   190 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 8 18:44:38 CST (1796726678532)
+... end of run

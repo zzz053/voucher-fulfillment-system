@@ -1,0 +1,23 @@
+{
+  "project": "hmdp-bench-srv-20261208",
+  "smoke": true,
+  "matrix": "full",
+  "warmup_seconds": 60,
+  "measurement_seconds": 180,
+  "base_port": 18091,
+  "application_jar_sha256": "51dfcb2f85ec632b7007f806b2bebb112babcfbaa70e803313d2558d97f514d7",
+  "docker_server": "26.1.3",
+  "docker_cpus": 40,
+  "docker_memory": 33401618432,
+  "host_processor": "Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz",
+  "application_heap": "256m..512m",
+  "application_cpus_per_instance": 2,
+  "jmeter_heap": "256m..768m",
+  "jmeter_version": "5.6.3",
+  "route": "direct Java, no Nginx",
+  "java_version": "openjdk version \"11.0.27\" 2025-04-15\nOpenJDK Runtime Environment (build 11.0.27+6-post-Ubuntu-0ubuntu120.04)\nOpenJDK 64-Bit Server VM (build 11.0.27+6-post-Ubuntu-0ubuntu120.04, mixed mode, sharing)\n",
+  "limitations": [
+    "same host load generator and services compete for resources",
+    "redis baseline uses the same fencing implementation, not a pristine course release"
+  ]
+}

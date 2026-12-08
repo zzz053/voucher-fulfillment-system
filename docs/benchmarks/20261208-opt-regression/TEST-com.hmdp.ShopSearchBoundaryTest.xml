@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.ShopSearchBoundaryTest" time="0" tests="1" errors="0" skipped="0" failures="0"><testcase name="rejectsInvalidSearchBeforeDatabaseAccess" classname="com.hmdp.ShopSearchBoundaryTest" time="0" /></testsuite>

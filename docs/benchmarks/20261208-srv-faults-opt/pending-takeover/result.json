@@ -1,0 +1,23 @@
+{
+  "database_remaining": 9,
+  "formal_orders": 1,
+  "creation_events": 1,
+  "reservation_state": "SUCCESS",
+  "redis_remaining": 9,
+  "pending": 0,
+  "group_lag": 0,
+  "order_id": "668841568945307649",
+  "sampled_at": 1796722030.4760091,
+  "fulfillment_task": "",
+  "exit_code": 137,
+  "elapsed_seconds": 17.00219565909356,
+  "passed": true,
+  "killed_at": 1796722016.0639057,
+  "recovered_at": 1796722030.654935,
+  "recovery_seconds": 14.591029644012451,
+  "probe": {
+    "point": "stream-read",
+    "identity": "668841568945307649",
+    "at": 1796722013693
+  }
+}

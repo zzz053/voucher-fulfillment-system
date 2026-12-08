@@ -1,0 +1,10 @@
+{
+  "database_remaining": 10,
+  "formal_orders": 0,
+  "creation_events": 0,
+  "reservation_state": "PROCESSING",
+  "redis_remaining": 9,
+  "pending": 0,
+  "order_id": "668015517885267969",
+  "sampled_at": 1796529685.1677032
+}

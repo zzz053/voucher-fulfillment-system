@@ -1,0 +1,18 @@
+{
+  "database_remaining": 9,
+  "formal_orders": 1,
+  "creation_events": 1,
+  "reservation_state": "SUCCESS",
+  "redis_remaining": 9,
+  "pending": 0,
+  "order_id": "668015517885267969",
+  "sampled_at": 1796529723.306628,
+  "exit_code": 137,
+  "elapsed_seconds": 39.95299999997951,
+  "passed": true,
+  "probe": {
+    "point": "outbox-claimed",
+    "identity": "SECKILL_FULFILL:668015517885267969",
+    "at": 1796529683978
+  }
+}

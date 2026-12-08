@@ -1,0 +1,75 @@
+{
+  "counters": {
+    "cache:jvm:hit": 57965.0,
+    "cache:redis:hit": 5912.0,
+    "cache:mysql:load": 124.0,
+    "cache:jvm:miss": 6976.0,
+    "cache:redis:miss": 323.0,
+    "cache:scope:miss": 64938.0,
+    "invalidations:bucket": 198.0,
+    "jvm_gc_pause_seconds_count": 55.0,
+    "jvm_gc_pause_seconds_sum": 0.793
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.8925794182411727,
+    "memcache": null,
+    "redis": 0.9481956696070569
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 200.40833333333333,
+      "cpu_percent_max": 215.72,
+      "memory_usage_observed": [
+        "342.1MiB / 768MiB",
+        "350.4MiB / 768MiB",
+        "354.6MiB / 768MiB",
+        "355.6MiB / 768MiB",
+        "358.5MiB / 768MiB",
+        "358.7MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 4.548333333333334,
+      "cpu_percent_max": 10.4,
+      "memory_usage_observed": [
+        "552.3MiB / 31.11GiB",
+        "552.3MiB / 31.11GiB",
+        "552.3MiB / 31.11GiB",
+        "552.3MiB / 31.11GiB",
+        "552.3MiB / 31.11GiB",
+        "552.3MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 4.016666666666667,
+      "cpu_percent_max": 6.1,
+      "memory_usage_observed": [
+        "5.672MiB / 31.11GiB",
+        "5.918MiB / 31.11GiB",
+        "5.801MiB / 31.11GiB",
+        "5.77MiB / 31.11GiB",
+        "5.836MiB / 31.11GiB",
+        "5.781MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.021666666666666667,
+      "cpu_percent_max": 0.03,
+      "memory_usage_observed": [
+        "1.848MiB / 31.11GiB",
+        "1.848MiB / 31.11GiB",
+        "1.848MiB / 31.11GiB",
+        "1.848MiB / 31.11GiB",
+        "1.848MiB / 31.11GiB",
+        "1.848MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

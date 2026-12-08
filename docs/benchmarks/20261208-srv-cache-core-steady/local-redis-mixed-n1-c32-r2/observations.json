@@ -1,0 +1,74 @@
+{
+  "counters": {
+    "jvm_gc_pause_seconds_count": 60.0,
+    "jvm_gc_pause_seconds_sum": 0.45899999999999996,
+    "cache:jvm:hit": 63770.0,
+    "cache:redis:hit": 6027.0,
+    "cache:mysql:load": 83.0,
+    "cache:jvm:miss": 6295.0,
+    "cache:redis:miss": 164.0,
+    "cache:scope:miss": 70064.0
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.9101548562049525,
+    "memcache": null,
+    "redis": 0.9735099337748344
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 201.63833333333335,
+      "cpu_percent_max": 219.96,
+      "memory_usage_observed": [
+        "342.5MiB / 768MiB",
+        "345.6MiB / 768MiB",
+        "346.9MiB / 768MiB",
+        "349MiB / 768MiB",
+        "351.9MiB / 768MiB",
+        "353.9MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.975,
+      "cpu_percent_max": 2.25,
+      "memory_usage_observed": [
+        "493MiB / 31.11GiB",
+        "493MiB / 31.11GiB",
+        "493MiB / 31.11GiB",
+        "493MiB / 31.11GiB",
+        "493MiB / 31.11GiB",
+        "493MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 3.25,
+      "cpu_percent_max": 3.6,
+      "memory_usage_observed": [
+        "5.199MiB / 31.11GiB",
+        "5.289MiB / 31.11GiB",
+        "5.258MiB / 31.11GiB",
+        "5.293MiB / 31.11GiB",
+        "5.297MiB / 31.11GiB",
+        "5.266MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.023333333333333334,
+      "cpu_percent_max": 0.03,
+      "memory_usage_observed": [
+        "1.855MiB / 31.11GiB",
+        "1.855MiB / 31.11GiB",
+        "1.855MiB / 31.11GiB",
+        "1.855MiB / 31.11GiB",
+        "1.855MiB / 31.11GiB",
+        "1.855MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

@@ -1,0 +1,28 @@
+{
+  "health": {
+    "status": "UP"
+  },
+  "accepted": {
+    "success": true,
+    "data": 668359682204631041
+  },
+  "reservation": {
+    "success": true,
+    "data": {
+      "voucher_id": 10,
+      "created_at": "2026-12-07T11:16:55.478+09:00",
+      "state": "SUCCESS",
+      "order_id": "668359682204631041"
+    }
+  },
+  "web_port": 18087,
+  "project": "hmdp-core-upgrade-20261207",
+  "created": {
+    "success": true,
+    "data": 10
+  },
+  "published": {
+    "success": true
+  },
+  "api_port": 18086
+}

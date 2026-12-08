@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.analytics.KafkaBehaviorIntegrationTest" time="22.919" tests="2" errors="0" skipped="0" failures="0"><testcase name="realKafkaRedeliveryIsIdempotentAndHttpVisitIsCollected" classname="com.hmdp.analytics.KafkaBehaviorIntegrationTest" time="8.03" /><testcase name="orderAndMockPaymentReachKafkaThroughDurableAnalyticsOutbox" classname="com.hmdp.analytics.KafkaBehaviorIntegrationTest" time="0.86" /></testsuite>

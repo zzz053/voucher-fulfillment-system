@@ -1,0 +1,13 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using D:\hm-dianping\docs\benchmarks\20261206-seckill-commit-mq\mq\plan.jmx
+Starting standalone test @ 2026 Dec 6 13:39:35 JST (1796531975439)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +   1538 in 00:00:24 =   63.4/s Avg:   465 Min:   125 Max:  1980 Err:   696 (45.25%) Active: 32 Started: 32 Finished: 0
+summary +    477 in 00:00:06 =   78.7/s Avg:   409 Min:   230 Max:   920 Err:   242 (50.73%) Active: 0 Started: 32 Finished: 32
+summary =   2015 in 00:00:30 =   66.4/s Avg:   452 Min:   125 Max:  1980 Err:   938 (46.55%)
+Tidying up ...    @ 2026 Dec 6 13:40:06 JST (1796532006065)
+... end of run

@@ -1,0 +1,14 @@
+{
+  "database_remaining": 10,
+  "formal_orders": 0,
+  "creation_events": 0,
+  "reservation_state": "REVIEW",
+  "redis_remaining": 9,
+  "pending": 0,
+  "group_lag": 0,
+  "order_id": "668842316269617153",
+  "sampled_at": 1796722191.3024635,
+  "fulfillment_task": "",
+  "qualification_present": 1,
+  "qualification_order": "668842316269617153"
+}

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.fault.CommitTraceInterceptorTest" time="3.698" tests="3" errors="0" skipped="0" failures="0"><testcase name="productionDatabaseCannotEnableTimingObserver" classname="com.hmdp.fault.CommitTraceInterceptorTest" time="0.334" /><testcase name="commitIsRecordedAfterCommitAndNotWhenSqlCompletes" classname="com.hmdp.fault.CommitTraceInterceptorTest" time="3.335" /><testcase name="rollbackDoesNotProduceACommitTimestamp" classname="com.hmdp.fault.CommitTraceInterceptorTest" time="0.005" /></testsuite>

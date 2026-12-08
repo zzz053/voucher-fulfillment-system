@@ -1,0 +1,27 @@
+
+> test
+> node --test tests/*.test.js
+
+✔ Java Long IDs retain every digit while normal numbers and string contents stay unchanged (1.7486ms)
+✔ login returns only to the current origin and never loops back into login (0.2058ms)
+✔ uploaded paths resolve to original image storage and unsafe schemes use the placeholder (0.9184ms)
+✔ voucher cents render correctly including free vouchers and missing amounts (0.2071ms)
+✔ requests encode Chinese searches and retain zero/false values and fresh authorization (56.1451ms)
+✔ business rejection retains its actual message and differs from an uncertain network failure (0.8195ms)
+✔ 401 clears login through the callback and retains quiet/redirect intent (0.3616ms)
+✔ timeout and throttling show actionable messages rather than reporting success (5.8068ms)
+✔ free claims and mock payment have distinct, evidence-bounded labels (1.2333ms)
+✔ cache summary counts observed hits and loads without inventing unvisited layers (2.2074ms)
+✔ Kafka success requires every requested event persisted for the selected shop (0.5743ms)
+✔ empty or duplicated event IDs cannot appear as a successful batch (1.2645ms)
+✔ idempotency compares exact Java Long IDs rather than rounded numbers (0.3184ms)
+✔ late administrator capability cannot restore privileges after logout (1.3579ms)
+✔ late inspection results from the previous account are discarded (0.4293ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.4435

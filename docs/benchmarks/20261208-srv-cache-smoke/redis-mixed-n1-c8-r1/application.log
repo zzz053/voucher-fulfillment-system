@@ -1,0 +1,54 @@
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 31:34.926  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Starting HmDianPingApplication v0.0.1-SNAPSHOT on 6215cb80da68 with PID 1 (/workspace/target/hm-dianping-0.0.1-SNAPSHOT.jar started by root in /workspace)
+java-1  | 31:34.932  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : No active profile set, falling back to default profiles: default
+java-1  | 31:37.563  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 31:37.567  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 31:37.647  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46ms. Found 0 Redis repository interfaces.
+java-1  | 31:39.172  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 31:39.189  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 31:39.189  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 31:39.323  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 31:39.323  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4206 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 31:42.129  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 31:42.600  INFO 1 --- [sson-netty-4-19] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.3:6379
+java-1  | 31:42.618  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.3:6379
+java-1  | 31:43.196  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 31:43.212  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 31:43.650  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 31:43.707  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_benchmark (MySQL 8.0)
+java-1  | 31:43.774  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.030s)
+java-1  | 31:43.818  INFO 1 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `hmdp_benchmark`.`flyway_schema_history` with baseline ...
+java-1  | 31:43.913  INFO 1 --- [           main] o.f.core.internal.command.DbBaseline     : Successfully baselined schema with version: 0
+java-1  | 31:43.924  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_benchmark`: 0
+java-1  | 31:43.943  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 1 - reliable voucher business
+java-1  | 31:44.238  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 2 - blog content capacity
+java-1  | 31:44.305  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 3 - seckill publication marker
+java-1  | 31:44.343  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 4 - durable media lifecycle
+java-1  | 31:44.409  WARN 1 --- [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: 'BINARY expr' is deprecated and will be removed in a future release. Please use CAST instead (SQL State: HY000 - Error Code: 1287)
+java-1  | 31:44.409  WARN 1 --- [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: 'BINARY expr' is deprecated and will be removed in a future release. Please use CAST instead (SQL State: HY000 - Error Code: 1287)
+java-1  | 31:44.424  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 5 - cache cdc checkpoint
+java-1  | 31:44.456  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 6 - reliable messaging and order deadlines
+java-1  | 31:44.571  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 7 - seckill message handoff
+java-1  | 31:44.622  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 8 - shop behavior analytics
+java-1  | 31:44.744  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 9 - analytics delivery checkpoint
+java-1  | 31:44.782  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `hmdp_benchmark` to version 10 - activity delivery and audit
+java-1  | 31:44.873  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema `hmdp_benchmark` (execution time 00:00.956s)
+java-1  | 31:45.915  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 31:46.520  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 31:46.574  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 31:46.733  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Started HmDianPingApplication in 12.97 seconds (JVM running for 13.871)
+java-1  | 31:47.032  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 31:47.032  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 31:47.043  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 11 ms

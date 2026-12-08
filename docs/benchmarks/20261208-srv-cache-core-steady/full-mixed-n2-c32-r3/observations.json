@@ -1,0 +1,89 @@
+{
+  "counters": {
+    "cache:jvm:hit": 154446.0,
+    "cache:redis:hit": 1976.0,
+    "cache:mysql:load": 0,
+    "cache:jvm:miss": 13940.0,
+    "cache:memcache:miss": 1976.0,
+    "cache:redis:miss": 0,
+    "cache:scope:miss": 168386.0,
+    "cache:memcache:hit": 11774.0,
+    "jvm_gc_pause_seconds_count": 144.0,
+    "jvm_gc_pause_seconds_sum": 1.681
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.9172140201679475,
+    "memcache": 0.8562909090909091,
+    "redis": 1.0
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 200.79833333333335,
+      "cpu_percent_max": 202.28,
+      "memory_usage_observed": [
+        "348.4MiB / 768MiB",
+        "352.6MiB / 768MiB",
+        "354MiB / 768MiB",
+        "355.4MiB / 768MiB",
+        "361.6MiB / 768MiB",
+        "362.2MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-java2-1": {
+      "samples": 6,
+      "cpu_percent_mean": 201.49666666666667,
+      "cpu_percent_max": 204.11,
+      "memory_usage_observed": [
+        "352.6MiB / 768MiB",
+        "362.9MiB / 768MiB",
+        "364.1MiB / 768MiB",
+        "365MiB / 768MiB",
+        "365.2MiB / 768MiB",
+        "365.5MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 3.753333333333333,
+      "cpu_percent_max": 7.81,
+      "memory_usage_observed": [
+        "553.5MiB / 31.11GiB",
+        "553.5MiB / 31.11GiB",
+        "553.4MiB / 31.11GiB",
+        "553.4MiB / 31.11GiB",
+        "553.5MiB / 31.11GiB",
+        "553.4MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 4.546666666666667,
+      "cpu_percent_max": 7.56,
+      "memory_usage_observed": [
+        "5.832MiB / 31.11GiB",
+        "5.914MiB / 31.11GiB",
+        "5.961MiB / 31.11GiB",
+        "5.883MiB / 31.11GiB",
+        "6.109MiB / 31.11GiB",
+        "5.969MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 2.263333333333333,
+      "cpu_percent_max": 2.7,
+      "memory_usage_observed": [
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

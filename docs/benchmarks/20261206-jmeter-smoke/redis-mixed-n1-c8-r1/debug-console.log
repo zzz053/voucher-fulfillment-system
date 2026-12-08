@@ -1,0 +1,11 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using D:\hm-dianping\docs\benchmarks\20261206-jmeter-smoke\redis-mixed-n1-c8-r1\plan.jmx
+Starting standalone test @ December 6, 2026 12:51:13 PM JST (1796529073114)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary =   1471 in 00:00:08 =  181.9/s Avg:     8 Min:     1 Max:    78 Err:     0 (0.00%)
+Tidying up ...    @ December 6, 2026 12:51:21 PM JST (1796529081663)
+... end of run

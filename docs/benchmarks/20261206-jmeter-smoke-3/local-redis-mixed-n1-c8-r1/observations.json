@@ -1,0 +1,54 @@
+{
+  "counters": {
+    "jvm_gc_pause_seconds_count": 2.0,
+    "jvm_gc_pause_seconds_sum": 0.015999999999999986,
+    "cache:jvm:hit": 3446.0,
+    "cache:redis:hit": 192.0,
+    "cache:mysql:load": 355.0,
+    "cache:jvm:miss": 561.0,
+    "cache:redis:miss": 710.0,
+    "cache:scope:miss": 4007.0
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.8599950087347142,
+    "memcache": null,
+    "redis": 0.21286031042128603
+  },
+  "resources": {
+    "hmdp-bench-20261206-smoke-java-1": {
+      "samples": 1,
+      "cpu_percent_mean": 192.99,
+      "cpu_percent_max": 192.99,
+      "memory_usage_observed": [
+        "458.2MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-20261206-smoke-redis-1": {
+      "samples": 1,
+      "cpu_percent_mean": 3.73,
+      "cpu_percent_max": 3.73,
+      "memory_usage_observed": [
+        "6.129MiB / 7.579GiB"
+      ]
+    },
+    "hmdp-bench-20261206-smoke-memcached-1": {
+      "samples": 1,
+      "cpu_percent_mean": 0.01,
+      "cpu_percent_max": 0.01,
+      "memory_usage_observed": [
+        "1.824MiB / 7.579GiB"
+      ]
+    },
+    "hmdp-bench-20261206-smoke-mysql-1": {
+      "samples": 1,
+      "cpu_percent_mean": 2.37,
+      "cpu_percent_max": 2.37,
+      "memory_usage_observed": [
+        "378.8MiB / 7.579GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

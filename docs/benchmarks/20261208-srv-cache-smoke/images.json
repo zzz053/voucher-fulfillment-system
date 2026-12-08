@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "mysql:8.0",
+    "identity": "\"sha256:6cd09145362dfe6831b14545de3d5fd6cc75c37cfd6ef8561429c1fc73518b39\" []"
+  },
+  {
+    "tag": "redis:7-alpine",
+    "identity": "\"sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0\" []"
+  },
+  {
+    "tag": "memcached:1.6-alpine",
+    "identity": "\"sha256:f6f3ee535ae89d4575d0348a2c0bda0447f259f96b195687683c737ce36085d8\" []"
+  },
+  {
+    "tag": "maven:3.9-eclipse-temurin-8",
+    "identity": "\"sha256:094486518530aae5bc1406d1bae6b22b4aff02142d5387c369307effdbffc657\" []"
+  }
+]

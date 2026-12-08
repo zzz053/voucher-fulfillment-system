@@ -1,0 +1,13 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using D:\hm-dianping\docs\benchmarks\20261206-seckill-throttle\direct\plan.jmx
+Starting standalone test @ 2026 Dec 6 13:33:42 JST (1796531622665)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +   2252 in 00:00:17 =  131.6/s Avg:   217 Min:    37 Max:   908 Err:  2082 (92.45%) Active: 32 Started: 32 Finished: 0
+summary +   2075 in 00:00:13 =  158.4/s Avg:   202 Min:    37 Max:   780 Err:  1945 (93.73%) Active: 0 Started: 32 Finished: 32
+summary =   4327 in 00:00:30 =  143.2/s Avg:   210 Min:    37 Max:   908 Err:  4027 (93.07%)
+Tidying up ...    @ 2026 Dec 6 13:34:13 JST (1796531653109)
+... end of run

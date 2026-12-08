@@ -1,0 +1,4 @@
+
+> check
+> node --check scripts/api.js && node --check scripts/components.js && node --check scripts/app.js && node --check scripts/experience.js && node --check scripts/experience-helpers.js && node --check scripts/operations.js
+

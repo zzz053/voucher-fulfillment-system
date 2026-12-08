@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "mysql:8.0",
+    "identity": "\"sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\" [\"mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b\"]"
+  },
+  {
+    "tag": "redis:7-alpine",
+    "identity": "\"sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe\" [\"redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe\"]"
+  },
+  {
+    "tag": "memcached:1.6-alpine",
+    "identity": "\"sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d\" [\"memcached@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d\"]"
+  },
+  {
+    "tag": "maven:3.9-eclipse-temurin-8",
+    "identity": "\"sha256:0f402712b7a469189cfea5ec69cdcadcb32b22aaf1ea62777ab925c3d8470175\" [\"maven@sha256:0f402712b7a469189cfea5ec69cdcadcb32b22aaf1ea62777ab925c3d8470175\"]"
+  }
+]

@@ -1,0 +1,84 @@
+java2-1  | 
+java2-1  |   .   ____          _            __ _ _
+java2-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java2-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java2-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java2-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java2-1  |  =========|_|==============|___/=/_/_/_/
+java2-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java2-1  | 
+java2-1  | 18:58.535  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Starting HmDianPingApplication v0.0.1-SNAPSHOT on 7cdea1bb4089 with PID 1 (/workspace/target/hm-dianping-0.0.1-SNAPSHOT.jar started by root in /workspace)
+java2-1  | 18:58.544  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : No active profile set, falling back to default profiles: default
+java2-1  | 19:01.370  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java2-1  | 19:01.375  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java2-1  | 19:01.463  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 53ms. Found 0 Redis repository interfaces.
+java2-1  | 19:03.065  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java2-1  | 19:03.084  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java2-1  | 19:03.084  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java2-1  | 19:03.227  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java2-1  | 19:03.228  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4425 ms
+java2-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java2-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java2-1  |      /               |         
+java2-1  |                         3.4.3 
+java2-1  | 19:06.172  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java2-1  | 19:06.621  INFO 1 --- [sson-netty-4-14] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.3:6379
+java2-1  | 19:06.705  INFO 1 --- [sson-netty-4-16] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.3:6379
+java2-1  | 19:07.271  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java2-1  | 19:07.285  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java2-1  | 19:07.768  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java2-1  | 19:07.828  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_benchmark (MySQL 8.0)
+java2-1  | 19:07.901  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.037s)
+java2-1  | 19:07.913  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_benchmark`: 10
+java2-1  | 19:07.913  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_benchmark` is up to date. No migration necessary.
+java2-1  | 19:09.059  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java2-1  | 19:09.698  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java2-1  | 19:09.756  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java2-1  | 19:09.921  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Started HmDianPingApplication in 12.393 seconds (JVM running for 13.215)
+java2-1  | 19:11.546  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java2-1  | 19:11.546  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java2-1  | 19:11.557  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 11 ms
+java2-1  | 2026-12-08 10:19:11.730 INFO net.spy.memcached.MemcachedConnection:  Setting retryQueueSize to -1
+java2-1  | 2026-12-08 10:19:11.733 INFO net.spy.memcached.MemcachedConnection:  Added {QA sa=memcached/172.20.0.4:11211, #Rops=0, #Wops=0, #iq=0, topRop=null, topWop=null, toWrite=0, interested=0} to connect queue
+java-1   | 
+java-1   |   .   ____          _            __ _ _
+java-1   |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1   | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1   |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1   |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1   |  =========|_|==============|___/=/_/_/_/
+java-1   |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1   | 
+java-1   | 18:58.630  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Starting HmDianPingApplication v0.0.1-SNAPSHOT on 7f74864c23dd with PID 1 (/workspace/target/hm-dianping-0.0.1-SNAPSHOT.jar started by root in /workspace)
+java-1   | 18:58.634  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : No active profile set, falling back to default profiles: default
+java-1   | 19:01.383  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1   | 19:01.388  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1   | 19:01.466  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50ms. Found 0 Redis repository interfaces.
+java-1   | 19:03.100  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1   | 19:03.121  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1   | 19:03.122  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1   | 19:03.239  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1   | 19:03.239  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4402 ms
+java-1   |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1   | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1   |      /               |         
+java-1   |                         3.4.3 
+java-1   | 19:06.145  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1   | 19:06.600  INFO 1 --- [sson-netty-4-19] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.3:6379
+java-1   | 19:06.625  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.3:6379
+java-1   | 19:07.196  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1   | 19:07.216  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1   | 19:07.726  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1   | 19:07.784  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_benchmark (MySQL 8.0)
+java-1   | 19:07.862  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.038s)
+java-1   | 19:07.901  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_benchmark`: 10
+java-1   | 19:07.901  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_benchmark` is up to date. No migration necessary.
+java-1   | 19:09.098  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1   | 19:09.780  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1   | 19:09.853  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1   | 19:10.009  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Started HmDianPingApplication in 12.389 seconds (JVM running for 13.303)
+java-1   | 19:10.844  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1   | 19:10.844  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1   | 19:10.858  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 14 ms
+java-1   | 2026-12-08 10:19:11.000 INFO net.spy.memcached.MemcachedConnection:  Setting retryQueueSize to -1
+java-1   | 2026-12-08 10:19:11.006 INFO net.spy.memcached.MemcachedConnection:  Added {QA sa=memcached/172.20.0.4:11211, #Rops=0, #Wops=0, #iq=0, topRop=null, topWop=null, toWrite=0, interested=0} to connect queue

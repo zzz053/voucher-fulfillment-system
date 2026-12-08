@@ -1,0 +1,22 @@
+{
+  "database_remaining": 9,
+  "formal_orders": 1,
+  "creation_events": 1,
+  "reservation_state": "SUCCESS",
+  "redis_remaining": 9,
+  "pending": 0,
+  "order_id": "668020435622821889",
+  "sampled_at": 1796530868.4840634,
+  "fulfillment_task": "11\tDONE\t0",
+  "exit_code": 137,
+  "elapsed_seconds": 40.01600000006147,
+  "passed": true,
+  "killed_at": 1796530831.7771285,
+  "recovered_at": 1796530868.7111766,
+  "recovery_seconds": 36.93404817581177,
+  "probe": {
+    "point": "outbox-claimed",
+    "identity": "SECKILL_FULFILL:668020435622821889",
+    "at": 1796530829074
+  }
+}

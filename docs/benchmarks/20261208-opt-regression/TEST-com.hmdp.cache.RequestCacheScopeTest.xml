@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.cache.RequestCacheScopeTest" time="0.002" tests="2" errors="0" skipped="0" failures="0"><testcase name="nestedScopeRestoresOuterAndNeverLeaksIntoWorker" classname="com.hmdp.cache.RequestCacheScopeTest" time="0" /><testcase name="filterCleansUpEvenOnExceptionAndNextRequestStartsEmpty" classname="com.hmdp.cache.RequestCacheScopeTest" time="0" /></testsuite>

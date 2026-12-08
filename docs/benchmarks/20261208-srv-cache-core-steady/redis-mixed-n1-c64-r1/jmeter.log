@@ -1,0 +1,259 @@
+2026-12-08 17:41:14,517 INFO o.a.j.u.JMeterUtils: Setting Locale to en_US
+2026-12-08 17:41:14,542 INFO o.a.j.JMeter: Loading user properties from: /home/hydrate/hmdp-bench-20261208/apache-jmeter-5.6.3/bin/user.properties
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Loading system properties from: /home/hydrate/hmdp-bench-20261208/apache-jmeter-5.6.3/bin/system.properties
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: threads=64
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: duration=82
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: instances=1
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: basePort=18091
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: scenario=mixed
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.output_format=csv
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.timestamp_format=ms
+2026-12-08 17:41:14,543 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.response_data.on_error=false
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: java.version=11.0.27
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: os.name=Linux
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: os.version=5.15.0-139-generic
+2026-12-08 17:41:14,549 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-08 17:41:14,550 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-08 17:41:14,550 INFO o.a.j.JMeter: Max memory     =805306368
+2026-12-08 17:41:14,550 INFO o.a.j.JMeter: Available Processors =40
+2026-12-08 17:41:14,558 INFO o.a.j.JMeter: Default Locale=English (United States)
+2026-12-08 17:41:14,558 INFO o.a.j.JMeter: JMeter  Locale=English (United States)
+2026-12-08 17:41:14,558 INFO o.a.j.JMeter: JMeterHome=/home/hydrate/hmdp-bench-20261208/apache-jmeter-5.6.3
+2026-12-08 17:41:14,558 INFO o.a.j.JMeter: user.dir  =/home/hydrate/hmdp-bench-20261208/workspace
+2026-12-08 17:41:14,558 INFO o.a.j.JMeter: PWD       =/home/hydrate/hmdp-bench-20261208/workspace
+2026-12-08 17:41:14,561 INFO o.a.j.JMeter: IP: 10.5.1.163 Name: h FullName: h
+2026-12-08 17:41:14,579 INFO o.a.j.s.FileServer: Default base='/home/hydrate/hmdp-bench-20261208/workspace'
+2026-12-08 17:41:14,581 INFO o.a.j.s.FileServer: Set new base='/home/hydrate/hmdp-bench-20261208/runs/20261208-srv-cache-core-steady/redis-mixed-n1-c64-r1'
+2026-12-08 17:41:14,806 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-08 17:41:14,834 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-08 17:41:14,838 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-08 17:41:14,842 INFO o.a.j.s.SaveService: Loading file: /home/hydrate/hmdp-bench-20261208/runs/20261208-srv-cache-core-steady/redis-mixed-n1-c64-r1/plan.jmx
+2026-12-08 17:41:14,913 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 17:41:14,913 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 17:41:14,913 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 17:41:14,913 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 17:41:14,913 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-08 17:41:14,913 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-08 17:41:14,949 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-08 17:41:14,972 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-08 17:41:14,974 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-08 17:41:14,974 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-08 17:41:14,985 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-08 17:41:14,985 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-08 17:41:15,541 INFO o.a.j.JMeter: Running test (1796722875541)
+2026-12-08 17:41:15,571 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Readers
+2026-12-08 17:41:15,571 INFO o.a.j.e.StandardJMeterEngine: Starting 64 threads for group Readers.
+2026-12-08 17:41:15,571 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-08 17:41:15,572 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=64 ramp-up=5 delayedStart=false
+2026-12-08 17:41:15,587 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-1
+2026-12-08 17:41:15,625 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-08 17:41:15,625 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-08 17:41:15,660 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-2
+2026-12-08 17:41:15,733 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-3
+2026-12-08 17:41:15,813 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-4
+2026-12-08 17:41:15,891 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-5
+2026-12-08 17:41:15,967 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-6
+2026-12-08 17:41:16,046 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-7
+2026-12-08 17:41:16,120 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-8
+2026-12-08 17:41:16,199 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-9
+2026-12-08 17:41:16,278 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-10
+2026-12-08 17:41:16,357 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-11
+2026-12-08 17:41:16,434 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-12
+2026-12-08 17:41:16,509 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-13
+2026-12-08 17:41:16,527 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = h
+2026-12-08 17:41:16,533 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-08 17:41:16,534 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-08 17:41:16,535 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-08 17:41:16,535 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-08 17:41:16,535 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-08 17:41:16,589 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-14
+2026-12-08 17:41:16,665 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-15
+2026-12-08 17:41:16,742 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-16
+2026-12-08 17:41:16,821 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-17
+2026-12-08 17:41:16,899 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-18
+2026-12-08 17:41:16,977 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-19
+2026-12-08 17:41:17,055 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-20
+2026-12-08 17:41:17,133 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-21
+2026-12-08 17:41:17,211 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-22
+2026-12-08 17:41:17,289 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-23
+2026-12-08 17:41:17,366 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-24
+2026-12-08 17:41:17,445 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-25
+2026-12-08 17:41:17,522 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-26
+2026-12-08 17:41:17,600 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-27
+2026-12-08 17:41:17,680 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-28
+2026-12-08 17:41:17,757 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-29
+2026-12-08 17:41:17,835 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-30
+2026-12-08 17:41:17,912 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-31
+2026-12-08 17:41:17,991 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-32
+2026-12-08 17:41:18,068 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-33
+2026-12-08 17:41:18,147 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-34
+2026-12-08 17:41:18,225 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-35
+2026-12-08 17:41:18,303 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-36
+2026-12-08 17:41:18,381 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-37
+2026-12-08 17:41:18,459 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-38
+2026-12-08 17:41:18,537 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-39
+2026-12-08 17:41:18,616 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-40
+2026-12-08 17:41:18,692 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-41
+2026-12-08 17:41:18,771 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-42
+2026-12-08 17:41:18,849 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-43
+2026-12-08 17:41:18,927 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-44
+2026-12-08 17:41:19,005 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-45
+2026-12-08 17:41:19,082 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-46
+2026-12-08 17:41:19,161 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-47
+2026-12-08 17:41:19,238 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-48
+2026-12-08 17:41:19,317 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-49
+2026-12-08 17:41:19,396 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-50
+2026-12-08 17:41:19,473 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-51
+2026-12-08 17:41:19,551 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-52
+2026-12-08 17:41:19,629 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-53
+2026-12-08 17:41:19,708 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-54
+2026-12-08 17:41:19,785 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-55
+2026-12-08 17:41:19,863 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-56
+2026-12-08 17:41:19,941 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-57
+2026-12-08 17:41:20,019 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-58
+2026-12-08 17:41:20,098 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-59
+2026-12-08 17:41:20,175 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-60
+2026-12-08 17:41:20,252 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-61
+2026-12-08 17:41:20,332 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-62
+2026-12-08 17:41:20,409 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-63
+2026-12-08 17:41:20,487 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-64
+2026-12-08 17:41:30,004 INFO o.a.j.r.Summariser: summary +   3605 in 00:00:14 =  249.3/s Avg:   207 Min:     3 Max:   732 Err:     0 (0.00%) Active: 64 Started: 64 Finished: 0
+2026-12-08 17:42:00,002 INFO o.a.j.r.Summariser: summary +  17441 in 00:00:30 =  581.3/s Avg:   109 Min:     1 Max:   597 Err:     0 (0.00%) Active: 64 Started: 64 Finished: 0
+2026-12-08 17:42:00,003 INFO o.a.j.r.Summariser: summary =  21046 in 00:00:44 =  473.4/s Avg:   126 Min:     1 Max:   732 Err:     0 (0.00%)
+2026-12-08 17:42:30,002 INFO o.a.j.r.Summariser: summary +  32642 in 00:00:30 = 1088.1/s Avg:    58 Min:     1 Max:   296 Err:     0 (0.00%) Active: 64 Started: 64 Finished: 0
+2026-12-08 17:42:30,004 INFO o.a.j.r.Summariser: summary =  53688 in 00:01:14 =  721.0/s Avg:    84 Min:     1 Max:   732 Err:     0 (0.00%)
+2026-12-08 17:42:37,598 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-11
+2026-12-08 17:42:37,598 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-2
+2026-12-08 17:42:37,598 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-11
+2026-12-08 17:42:37,598 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-2
+2026-12-08 17:42:37,598 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-10
+2026-12-08 17:42:37,599 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-5
+2026-12-08 17:42:37,599 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-10
+2026-12-08 17:42:37,599 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-5
+2026-12-08 17:42:37,602 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-4
+2026-12-08 17:42:37,602 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-6
+2026-12-08 17:42:37,602 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-6
+2026-12-08 17:42:37,602 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-9
+2026-12-08 17:42:37,602 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-9
+2026-12-08 17:42:37,603 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-12
+2026-12-08 17:42:37,603 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-12
+2026-12-08 17:42:37,604 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-8
+2026-12-08 17:42:37,602 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-7
+2026-12-08 17:42:37,603 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-1
+2026-12-08 17:42:37,604 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-16
+2026-12-08 17:42:37,605 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-3
+2026-12-08 17:42:37,605 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-7
+2026-12-08 17:42:37,605 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-1
+2026-12-08 17:42:37,605 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-16
+2026-12-08 17:42:37,605 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-3
+2026-12-08 17:42:37,604 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-8
+2026-12-08 17:42:37,604 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-4
+2026-12-08 17:42:37,605 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-15
+2026-12-08 17:42:37,607 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-15
+2026-12-08 17:42:37,605 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-18
+2026-12-08 17:42:37,607 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-22
+2026-12-08 17:42:37,607 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-19
+2026-12-08 17:42:37,607 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-19
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-13
+2026-12-08 17:42:37,607 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-14
+2026-12-08 17:42:37,607 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-22
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-13
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-17
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-21
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-17
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-21
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-14
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-25
+2026-12-08 17:42:37,609 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-25
+2026-12-08 17:42:37,610 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-23
+2026-12-08 17:42:37,610 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-18
+2026-12-08 17:42:37,614 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-34
+2026-12-08 17:42:37,610 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-23
+2026-12-08 17:42:37,610 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-26
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-34
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-33
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-40
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-20
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-30
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-26
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-38
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-27
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-40
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-33
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-29
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-20
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-30
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-28
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-38
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-36
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-27
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-29
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-28
+2026-12-08 17:42:37,615 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-36
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-47
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-24
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-50
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-62
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-32
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-61
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-24
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-47
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-41
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-62
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-53
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-61
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-32
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-35
+2026-12-08 17:42:37,696 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-50
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-35
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-41
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-53
+2026-12-08 17:42:37,697 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-37
+2026-12-08 17:42:37,698 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-39
+2026-12-08 17:42:37,698 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-37
+2026-12-08 17:42:37,698 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-39
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-49
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-63
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-54
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-56
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-43
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-60
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-46
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-52
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-57
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-59
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-63
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-45
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-43
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-44
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-57
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-56
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-54
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-55
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-42
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-31
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-44
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-58
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-48
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-31
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-49
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-51
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-48
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-59
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-45
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-51
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-64
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-58
+2026-12-08 17:42:37,699 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-46
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-42
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-55
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-64
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-60
+2026-12-08 17:42:37,700 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-52
+2026-12-08 17:42:37,701 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-08 17:42:37,707 INFO o.a.j.r.Summariser: summary +   9915 in 00:00:08 = 1286.8/s Avg:    49 Min:     1 Max:   182 Err:     0 (0.00%) Active: 0 Started: 64 Finished: 64
+2026-12-08 17:42:37,707 INFO o.a.j.r.Summariser: summary =  63603 in 00:01:22 =  774.1/s Avg:    79 Min:     1 Max:   732 Err:     0 (0.00%)

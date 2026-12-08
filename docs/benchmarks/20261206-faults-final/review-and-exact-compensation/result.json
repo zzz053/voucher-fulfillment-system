@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "failed_request": {
+    "database_remaining": 10,
+    "formal_orders": 0,
+    "creation_events": 0,
+    "reservation_state": "FAILED",
+    "redis_remaining": 10,
+    "pending": 0,
+    "order_id": "668021243076673537",
+    "sampled_at": 1796531021.1006212,
+    "fulfillment_task": ""
+  },
+  "new_request": {
+    "database_remaining": 9,
+    "formal_orders": 1,
+    "creation_events": 1,
+    "reservation_state": "SUCCESS",
+    "redis_remaining": 9,
+    "pending": 0,
+    "order_id": "668021264551510018",
+    "sampled_at": 1796531023.2427058,
+    "fulfillment_task": ""
+  }
+}

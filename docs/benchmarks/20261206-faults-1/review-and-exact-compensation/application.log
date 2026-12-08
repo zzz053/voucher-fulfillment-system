@@ -1,0 +1,62 @@
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 04:08.075  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on 36a2a63c7c51 with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 04:08.086  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 04:15.560  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 04:15.577  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 04:17.383  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1747ms. Found 0 Redis repository interfaces.
+java-1  | 04:20.814  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 04:20.856  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 04:20.857  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 04:21.416  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 04:21.416  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 13147 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 04:28.719  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 04:29.688  INFO 1 --- [sson-netty-4-24] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 04:29.707  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 04:30.928  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 04:31.099  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 04:32.192  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 04:32.352  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 04:32.607  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.175s)
+java-1  | 04:32.623  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 04:32.623  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 04:35.150  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 04:37.151  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 04:37.177  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 04:37.321  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 04:37.513  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 31.329 seconds (JVM running for 33.477)
+java-1  | 04:37.787  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 04:37.787  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 04:37.817  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 30 ms
+java-1  | 04:39.767  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796529879278-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###
+java-1  | 04:39.839  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796529879278-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###
+java-1  | 04:40.967  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796529879278-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###

@@ -1,0 +1,16 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/hydrate/hmdp-bench-20261208/runs/20261208-srv-seckill-opt-throttle/direct/plan.jmx
+Starting standalone test @ 2026 Dec 8 17:25:03 CST (1796721903410)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+Warning: Nashorn engine is planned to be removed from a future JDK release
+summary +      1 in 00:00:02 =    0.7/s Avg:    11 Min:    11 Max:    11 Err:     1 (100.00%) Active: 16 Started: 16 Finished: 0
+summary +  19334 in 00:00:24 =  789.7/s Avg:    39 Min:     4 Max:   211 Err: 19084 (98.71%) Active: 32 Started: 32 Finished: 0
+summary =  19335 in 00:00:26 =  743.5/s Avg:    39 Min:     4 Max:   211 Err: 19085 (98.71%)
+summary +   4791 in 00:00:04 = 1165.4/s Avg:    27 Min:     3 Max:   227 Err:  4751 (99.17%) Active: 0 Started: 32 Finished: 32
+summary =  24126 in 00:00:30 =  801.1/s Avg:    37 Min:     3 Max:   227 Err: 23836 (98.80%)
+Tidying up ...    @ 2026 Dec 8 17:25:34 CST (1796721934113)
+... end of run

@@ -1,0 +1,13 @@
+{
+  "mode": "local-redis",
+  "threads": 32,
+  "repeat": 1,
+  "instances": 1,
+  "scenario": "update",
+  "warmup": 20,
+  "measurement_seconds": 60,
+  "base_port": 18091,
+  "key_count": 1000,
+  "seed": 42,
+  "distribution": "80% across 10 hot keys, 20% across 990 keys"
+}

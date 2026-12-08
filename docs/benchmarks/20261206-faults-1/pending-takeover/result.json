@@ -1,0 +1,18 @@
+{
+  "database_remaining": 9,
+  "formal_orders": 1,
+  "creation_events": 1,
+  "reservation_state": "SUCCESS",
+  "redis_remaining": 9,
+  "pending": 0,
+  "order_id": "668014895115010049",
+  "sampled_at": 1796529576.219592,
+  "exit_code": 137,
+  "elapsed_seconds": 38.04700000002049,
+  "passed": true,
+  "probe": {
+    "point": "stream-read",
+    "identity": "668014895115010049",
+    "at": 1796529538303
+  }
+}

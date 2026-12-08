@@ -1,0 +1,74 @@
+{
+  "counters": {
+    "cache:jvm:hit": 65907.0,
+    "cache:redis:hit": 6095.0,
+    "cache:mysql:load": 44.0,
+    "cache:jvm:miss": 6305.0,
+    "cache:redis:miss": 88.0,
+    "cache:scope:miss": 72212.0,
+    "jvm_gc_pause_seconds_count": 61.0,
+    "jvm_gc_pause_seconds_sum": 0.696
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.9126876419431673,
+    "memcache": null,
+    "redis": 0.9857674268154617
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 201.265,
+      "cpu_percent_max": 216.51,
+      "memory_usage_observed": [
+        "339.4MiB / 768MiB",
+        "350.7MiB / 768MiB",
+        "351.8MiB / 768MiB",
+        "352.2MiB / 768MiB",
+        "353.5MiB / 768MiB",
+        "354.2MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 4.69,
+      "cpu_percent_max": 7.89,
+      "memory_usage_observed": [
+        "540.8MiB / 31.11GiB",
+        "540.9MiB / 31.11GiB",
+        "541MiB / 31.11GiB",
+        "541MiB / 31.11GiB",
+        "540.8MiB / 31.11GiB",
+        "540.9MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 4.358333333333333,
+      "cpu_percent_max": 6.71,
+      "memory_usage_observed": [
+        "5.73MiB / 31.11GiB",
+        "5.691MiB / 31.11GiB",
+        "5.812MiB / 31.11GiB",
+        "5.844MiB / 31.11GiB",
+        "5.914MiB / 31.11GiB",
+        "5.832MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.02,
+      "cpu_percent_max": 0.02,
+      "memory_usage_observed": [
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

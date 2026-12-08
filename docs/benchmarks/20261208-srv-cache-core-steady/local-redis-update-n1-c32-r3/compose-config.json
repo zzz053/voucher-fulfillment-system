@@ -1,0 +1,293 @@
+{
+  "name": "hmdp-bench-srv-20261208",
+  "networks": {
+    "default": {
+      "name": "hmdp-bench-srv-20261208_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "java": {
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "local-redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "<redacted>",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false&serverTimezone=UTC&characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "<redacted>",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18091",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/hydrate/hmdp-bench-20261208/workspace",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/hydrate/hmdp-bench-20261208/runs/20261208-srv-cache-core-steady/local-redis-update-n1-c32-r3/java1",
+          "target": "/evidence",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace"
+    },
+    "java2": {
+      "profiles": [
+        "dual"
+      ],
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "local-redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "<redacted>",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false&serverTimezone=UTC&characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "<redacted>",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18092",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/hydrate/hmdp-bench-20261208/workspace",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "bind",
+          "source": "/home/hydrate/hmdp-bench-20261208/runs/20261208-srv-cache-core-steady/local-redis-update-n1-c32-r3/java2",
+          "target": "/evidence",
+          "bind": {
+            "create_host_path": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace"
+    },
+    "memcached": {
+      "command": [
+        "memcached",
+        "-m",
+        "64",
+        "-I",
+        "2m"
+      ],
+      "entrypoint": null,
+      "image": "memcached:1.6-alpine",
+      "networks": {
+        "default": null
+      }
+    },
+    "mysql": {
+      "command": [
+        "--default-authentication-plugin=mysql_native_password",
+        "--sql-mode=NO_ENGINE_SUBSTITUTION",
+        "--server-id=1",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--binlog-expire-logs-seconds=604800"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MYSQL_DATABASE": "hmdp_benchmark",
+        "MYSQL_ROOT_PASSWORD": "<redacted>"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 60
+      },
+      "image": "mysql:8.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mysql-data",
+          "target": "/var/lib/mysql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "/home/hydrate/hmdp-bench-20261208/workspace/src/main/resources/db/hmdp.sql",
+          "target": "/docker-entrypoint-initdb.d/01-base.sql",
+          "read_only": true,
+          "bind": {
+            "create_host_path": true
+          }
+        }
+      ]
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "always"
+      ],
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 20
+      },
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "mysql-data": {
+      "name": "hmdp-bench-srv-20261208_mysql-data"
+    },
+    "redis-data": {
+      "name": "hmdp-bench-srv-20261208_redis-data"
+    },
+    "uploads": {
+      "name": "hmdp-bench-srv-20261208_uploads"
+    }
+  }
+}

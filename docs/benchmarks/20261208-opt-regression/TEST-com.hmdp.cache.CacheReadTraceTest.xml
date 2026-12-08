@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.cache.CacheReadTraceTest" time="0.001" tests="3" errors="0" skipped="0" failures="0"><testcase name="nestedTraceRestoresOuterAndExceptionDoesNotLeakToNextRequest" classname="com.hmdp.cache.CacheReadTraceTest" time="0" /><testcase name="backgroundWorkerCannotContributeToRequestTrace" classname="com.hmdp.cache.CacheReadTraceTest" time="0" /><testcase name="snapshotsCannotMutateTraceAndObservationsAreBounded" classname="com.hmdp.cache.CacheReadTraceTest" time="0" /></testsuite>

@@ -1,0 +1,8 @@
+{
+  "mq": false,
+  "point": "stream-read",
+  "initial_stock": 10,
+  "claim_idle_ms": 250,
+  "lease_seconds": 10,
+  "max_deliveries": 3
+}

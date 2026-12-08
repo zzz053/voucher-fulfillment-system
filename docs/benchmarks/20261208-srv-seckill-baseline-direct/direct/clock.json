@@ -1,0 +1,10 @@
+{
+  "host_before_ms": 1796721597122.9604,
+  "host_after_ms": 1796721597292.4888,
+  "redis_seconds_microseconds": [
+    "1796721597",
+    "284385"
+  ],
+  "linux_minus_host_estimate_ms": 76.660400390625,
+  "uncertainty_ms": 84.76416015625
+}

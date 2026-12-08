@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.reliability.ActivityAvailabilityTest" time="0.121" tests="1" errors="0" skipped="0" failures="0"><testcase name="unavailableRedisDoesNotAdvertiseAClaimableActivity" classname="com.hmdp.reliability.ActivityAvailabilityTest" time="0.121" /></testsuite>

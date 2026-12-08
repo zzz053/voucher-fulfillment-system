@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "controlled_database_writes": 1,
+  "redis_version_increments": 2,
+  "repeated_redis_invalidations": 1,
+  "bucket_advances": 4.0,
+  "unaffected_key_jvm_hits": 1.0,
+  "configuration": {
+    "cdc": false,
+    "mq": false,
+    "cache_mode": "local-redis"
+  },
+  "interpretation": "Fast after-commit invalidation and durable local Outbox projection both execute. The listener also advances the local bucket. This controlled count is not a production-wide duplicate rate."
+}

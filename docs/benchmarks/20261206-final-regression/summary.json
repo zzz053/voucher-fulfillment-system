@@ -1,0 +1,245 @@
+{
+  "totals": {
+    "tests": 104,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.hmdp.analytics.BehaviorAggregationIntegrationTest",
+      "time": "32.51",
+      "tests": "5",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "2af944218c86f6a8e55895b8418e9c19cce412519e2c262a1e8bb540eb0d1b66"
+    },
+    {
+      "name": "com.hmdp.analytics.KafkaBehaviorIntegrationTest",
+      "time": "22.919",
+      "tests": "2",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "9d90734f7247c18995ab4b23a562b677d5359c8dd1d1bb0a133a60b3728f883b"
+    },
+    {
+      "name": "com.hmdp.cache.CacheBenchmarkIntegrationTest",
+      "time": "19.517",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "0a5fb66b7f77fc5e0204857f53eee4ec0553cbf0500e9755512b43cb8d1b6d83"
+    },
+    {
+      "name": "com.hmdp.cache.CacheCdcIntegrationTest",
+      "time": "24.023",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "ca32306b4d9e99060ed4146457bcde52ad69d9bdf827f5672b85231d6ade2b2d"
+    },
+    {
+      "name": "com.hmdp.cache.CacheChangeProjectorTest",
+      "time": "1.331",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "daf0971de9dc0e9f5b71e497ddd043a771d9f189a0f032ba905fe223b6b46a53"
+    },
+    {
+      "name": "com.hmdp.cache.CacheLayersIntegrationTest",
+      "time": "19.714",
+      "tests": "11",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "912da61152123327afc14c6da12daee24f7542a6d913f4b494171dc63b0f464e"
+    },
+    {
+      "name": "com.hmdp.cache.CacheReadTraceTest",
+      "time": "0",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "ee7c5fc0f531a356de248f4189f52d822f013ab877f20ab103b016c0c649e82a"
+    },
+    {
+      "name": "com.hmdp.cache.CanalBatchTest",
+      "time": "0.088",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "fff77d6650b7ca4e2d85448d8477b5f3293f8a6be21755b9bf6c22e0414b1696"
+    },
+    {
+      "name": "com.hmdp.cache.RequestCacheScopeTest",
+      "time": "0.001",
+      "tests": "2",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "7f146d5ef1a5e1e9dc74965fa03d975a1829f9914a61750d27d8e8d5c7a4a30a"
+    },
+    {
+      "name": "com.hmdp.experience.ExperienceIntegrationTest",
+      "time": "18.657",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "ab0f5b6c52f10d6516354defe4b78692467d672c7a01ed6d4f889911b0719e9d"
+    },
+    {
+      "name": "com.hmdp.experience.ExperienceServiceTest",
+      "time": "0.047",
+      "tests": "5",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "1a2e4047cce47b4d8cfbda2f9bedf058bdaf75c2bc5b0e9e01f6b16ce98ad110"
+    },
+    {
+      "name": "com.hmdp.MapperArchitectureTest",
+      "time": "1.511",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "dca4e404ba3b8aaa4893c505779a0e363ae296970fef4e32e1cf758bbd22f8c5"
+    },
+    {
+      "name": "com.hmdp.messaging.MessagingIntegrationTest",
+      "time": "20.295",
+      "tests": "14",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "54d1c6197f4b972cddb18b841cb73570e35da287170cd8ba133d1ba9370fb156"
+    },
+    {
+      "name": "com.hmdp.messaging.RocketMqIntegrationTest",
+      "time": "25.339",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "98df017eb2b77c5ca0b6266f58599e1d83ccd6e215e6ff1345ec3fcc44be24c0"
+    },
+    {
+      "name": "com.hmdp.MockPaymentTest",
+      "time": "0.245",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "eb19941cd87fc474d8ce51896cb03c4072f7c8d80e183a7d58c36a1f1c745799"
+    },
+    {
+      "name": "com.hmdp.reliability.AccessGuardTest",
+      "time": "0.005",
+      "tests": "4",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "093b9867d05d98671a9b56c5fe2a34996b8ac13a11a71e9228bdcb3b1e876266"
+    },
+    {
+      "name": "com.hmdp.reliability.ActivityAvailabilityTest",
+      "time": "0.121",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "9dfea243b8a4d7249d1cb6f95b53b9039aefad07bc1d94a83053263b1138af58"
+    },
+    {
+      "name": "com.hmdp.reliability.CacheConcurrencyTest",
+      "time": "2.013",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "d22944afa02955599932b58233cbab4719cc5eb18ee899afa6d9d17b6bab1da4"
+    },
+    {
+      "name": "com.hmdp.reliability.LoginCodeTest",
+      "time": "0.001",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "db84a60c0baf1fe8e77ab795ca26f06e67b0b7e8225f0ddfc00400f757bd7c5f"
+    },
+    {
+      "name": "com.hmdp.reliability.ReliabilityIntegrationTest",
+      "time": "35.349",
+      "tests": "19",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "684d55a0288af14781d8f033fa87c9d4b7932be70cbbced60071d2f73d76f894"
+    },
+    {
+      "name": "com.hmdp.reliability.SeckillMessageTest",
+      "time": "0",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "9c5fbda82c726a19f764af6a184cb16f92807698186e1d52e2eeda70901d29eb"
+    },
+    {
+      "name": "com.hmdp.reliability.UpgradeBusinessIntegrationTest",
+      "time": "14.268",
+      "tests": "8",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "4c2ad7b325d520296855d2572cb682782fea03da8b1a817bf18a1aa35979c3d7"
+    },
+    {
+      "name": "com.hmdp.ShopCacheCompatibilityTest",
+      "time": "0",
+      "tests": "2",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "534f801cc1cff1de7749c9ce28b29a0aaa2ebb1bfb177b0dae388acf9de9f8f8"
+    },
+    {
+      "name": "com.hmdp.ShopSearchBoundaryTest",
+      "time": "0",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "ec3901c6f847d387386a9cd12a094a5336d129b33be9716995b49434e3d19189"
+    },
+    {
+      "name": "com.hmdp.UserLogoutTest",
+      "time": "0.001",
+      "tests": "1",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "93c0b47cae6aa4eb899038621b525aa9d538c7e2e41b76ac337a719a3e2ef9ee"
+    },
+    {
+      "name": "com.hmdp.VoucherOrderReliabilityTest",
+      "time": "0.063",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "50bb3dccd1fedf6dcce25f062f67618e0321fe2200c0cf4b9802e948370a87bc"
+    }
+  ],
+  "sanitization": "Only test identities, timings and outcome types retained; full logs stay outside the repository"
+}

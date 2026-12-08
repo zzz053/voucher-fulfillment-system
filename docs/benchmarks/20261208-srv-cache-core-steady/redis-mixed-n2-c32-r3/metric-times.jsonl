@@ -1,0 +1,6 @@
+{"phase": "before", "port": 18091, "captured_at": 1796726593.6580129}
+{"phase": "before", "port": 18092, "captured_at": 1796726594.1551805}
+{"phase": "measurement-start", "port": 18091, "captured_at": 1796726626.2052655}
+{"phase": "measurement-start", "port": 18092, "captured_at": 1796726626.309199}
+{"phase": "after", "port": 18091, "captured_at": 1796726689.863963}
+{"phase": "after", "port": 18092, "captured_at": 1796726689.880657}

@@ -1,0 +1,20 @@
+{
+  "totals": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "com.hmdp.fault.CommitTraceInterceptorTest",
+      "time": "0.907",
+      "tests": "3",
+      "errors": "0",
+      "skipped": "0",
+      "failures": "0",
+      "raw_sha256": "5fd1160610478c631c5cd849b6ea696236821f7ef2c44ac168eed7f8f64f8291"
+    }
+  ],
+  "sanitization": "Only test identities, timings and outcome types retained; full logs stay outside the repository"
+}

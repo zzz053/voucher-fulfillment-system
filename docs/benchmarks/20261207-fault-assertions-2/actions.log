@@ -1,0 +1,904 @@
+up -d java
+ Container hmdp-fault-20261206-rocketmq-1 Running 
+ Container hmdp-fault-20261206-mysql-1 Running 
+ Container hmdp-fault-20261206-redis-1 Running 
+ Container hmdp-fault-20261206-mq-nameserver-1 Running 
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-mq-volume-init-1 Starting 
+ Container hmdp-fault-20261206-mysql-1 Waiting 
+ Container hmdp-fault-20261206-redis-1 Waiting 
+ Container hmdp-fault-20261206-mysql-1 Healthy 
+ Container hmdp-fault-20261206-redis-1 Healthy 
+ Container hmdp-fault-20261206-mq-volume-init-1 Started 
+ Container hmdp-fault-20261206-mq-volume-init-1 Waiting 
+ Container hmdp-fault-20261206-mq-volume-init-1 Exited 
+ Container hmdp-fault-20261206-rocketmq-1 Waiting 
+ Container hmdp-fault-20261206-rocketmq-1 Healthy 
+ Container hmdp-fault-20261206-mq-init-1 Starting 
+ Container hmdp-fault-20261206-mq-init-1 Started 
+ Container hmdp-fault-20261206-mq-init-1 Waiting 
+ Container hmdp-fault-20261206-mq-init-1 Exited 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796609855130 end 1796613515130
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+config --format json
+{
+  "name": "hmdp-fault-20261206",
+  "networks": {
+    "default": {
+      "name": "hmdp-fault-20261206_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "java": {
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xmx384m",
+        "-cp",
+        "target/test-classes:target/classes:target/upgrade-libs/*",
+        "com.hmdp.fault.FaultWorkerMain"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_PAYMENT_MOCK_ENABLED": "false",
+        "CITYLENS_RELIABILITY_CLAIM_IDLE_MS": "250",
+        "CITYLENS_RELIABILITY_MAX_DELIVERIES": "3",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "local-redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_CDC_HOST": "canal",
+        "HMDP_CDC_SCHEMA": "hmdp",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_FAULT_POINT": "",
+        "HMDP_FAULT_TRACE": "false",
+        "HMDP_KAFKA_SERVERS": "kafka:9092",
+        "HMDP_MEMCACHE_ENABLED": "false",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_MQ_GROUP_PREFIX": "fault-acceptance",
+        "HMDP_MQ_LEASE_SECONDS": "10",
+        "HMDP_MQ_NAMESERVER": "mq-nameserver:9876",
+        "HMDP_MQ_SECKILL_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "fault_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_fault?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261207-fault-assertions-2/duplicate-delivery/java1",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "mq-init": {
+          "condition": "service_completed_successfully",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18083",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "mq-init": {
+      "command": [
+        "sh",
+        "/etc/rocketmq/init.sh"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms64m -Xmx128m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\rocketmq\\init.sh",
+          "target": "/etc/rocketmq/init.sh",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "rocketmq": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      }
+    },
+    "mq-nameserver": {
+      "command": [
+        "sh",
+        "mqnamesrv"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms128m -Xmx128m -Xmn64m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64"
+    },
+    "mq-volume-init": {
+      "command": [
+        "sh",
+        "-c",
+        "chown rocketmq:rocketmq /home/rocketmq/store"
+      ],
+      "entrypoint": null,
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "user": "0",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "rocketmq-data",
+          "target": "/home/rocketmq/store",
+          "volume": {}
+        }
+      ]
+    },
+    "mysql": {
+      "command": [
+        "--default-authentication-plugin=mysql_native_password",
+        "--sql-mode=NO_ENGINE_SUBSTITUTION",
+        "--server-id=1",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--binlog-expire-logs-seconds=604800"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MYSQL_DATABASE": "hmdp_fault",
+        "MYSQL_ROOT_PASSWORD": "fault_only"
+      },
+      "image": "mysql:8.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mysql-data",
+          "target": "/var/lib/mysql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\src\\main\\resources\\db\\hmdp.sql",
+          "target": "/docker-entrypoint-initdb.d/01-base.sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 60
+      }
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "always"
+      ],
+      "entrypoint": null,
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 20
+      }
+    },
+    "rocketmq": {
+      "command": [
+        "sh",
+        "mqbroker",
+        "-c",
+        "/etc/rocketmq/broker.conf"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms512m -Xmx512m -Xmn128m -XX:MaxDirectMemorySize=256m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\rocketmq\\broker.conf",
+          "target": "/etc/rocketmq/broker.conf",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "rocketmq-data",
+          "target": "/home/rocketmq/store",
+          "volume": {}
+        }
+      ],
+      "depends_on": {
+        "mq-nameserver": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mq-volume-init": {
+          "condition": "service_completed_successfully",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "sh mqadmin clusterList -n mq-nameserver:9876 | grep -q hmdp-broker"
+        ],
+        "timeout": "8s",
+        "interval": "10s",
+        "retries": 30
+      }
+    },
+    "web": {
+      "command": null,
+      "entrypoint": null,
+      "image": "nginx:alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\frontend",
+          "target": "/usr/share/nginx/html",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\nginx-1.18.0\\html\\hmdp\\imgs",
+          "target": "/usr/share/nginx/hmdp-images",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\nginx.conf",
+          "target": "/etc/nginx/conf.d/default.conf",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "java": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 80,
+          "published": "18085",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "mysql-data": {
+      "name": "hmdp-fault-20261206_mysql-data"
+    },
+    "redis-data": {
+      "name": "hmdp-fault-20261206_redis-data"
+    },
+    "rocketmq-data": {
+      "name": "hmdp-fault-20261206_rocketmq-data"
+    },
+    "uploads": {
+      "name": "hmdp-fault-20261206_uploads"
+    }
+  }
+}exec -T redis redis-cli --json XADD stream.orders * id 668360313564823553 userId 980001 voucherId 940001 claimMode FREE
+"1796609964036-0"
+exec -T redis redis-cli --json XADD stream.orders * id 668360313564823553 userId 980001 voucherId 940001 claimMode FREE
+"1796609964344-0"
+exec -T redis redis-cli --json XADD stream.orders * id 668360313564823553 userId 980001 voucherId 940001 claimMode FREE
+"1796609964810-0"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json XINFO GROUPS stream.orders
+[{"name":"g1","consumers":1,"pending":0,"last-delivered-id":"1796609964810-0","entries-read":4,"lag":0}]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json XINFO GROUPS stream.orders
+[{"name":"g1","consumers":1,"pending":0,"last-delivered-id":"1796609964810-0","entries-read":4,"lag":0}]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json XINFO GROUPS stream.orders
+[{"name":"g1","consumers":1,"pending":0,"last-delivered-id":"1796609964810-0","entries-read":4,"lag":0}]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796609915387 end 1796613575387
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+config --format json
+{
+  "name": "hmdp-fault-20261206",
+  "networks": {
+    "default": {
+      "name": "hmdp-fault-20261206_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "java": {
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xmx384m",
+        "-cp",
+        "target/test-classes:target/classes:target/upgrade-libs/*",
+        "com.hmdp.fault.FaultWorkerMain"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_PAYMENT_MOCK_ENABLED": "false",
+        "CITYLENS_RELIABILITY_CLAIM_IDLE_MS": "250",
+        "CITYLENS_RELIABILITY_MAX_DELIVERIES": "3",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "local-redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_CDC_HOST": "canal",
+        "HMDP_CDC_SCHEMA": "hmdp",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_FAULT_POINT": "",
+        "HMDP_FAULT_TRACE": "false",
+        "HMDP_KAFKA_SERVERS": "kafka:9092",
+        "HMDP_MEMCACHE_ENABLED": "false",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_MQ_GROUP_PREFIX": "fault-acceptance",
+        "HMDP_MQ_LEASE_SECONDS": "10",
+        "HMDP_MQ_NAMESERVER": "mq-nameserver:9876",
+        "HMDP_MQ_SECKILL_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "fault_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_fault?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261207-fault-assertions-2/review-and-exact-compensation/java1",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "mq-init": {
+          "condition": "service_completed_successfully",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18083",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "mq-init": {
+      "command": [
+        "sh",
+        "/etc/rocketmq/init.sh"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms64m -Xmx128m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\rocketmq\\init.sh",
+          "target": "/etc/rocketmq/init.sh",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "rocketmq": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      }
+    },
+    "mq-nameserver": {
+      "command": [
+        "sh",
+        "mqnamesrv"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms128m -Xmx128m -Xmn64m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64"
+    },
+    "mq-volume-init": {
+      "command": [
+        "sh",
+        "-c",
+        "chown rocketmq:rocketmq /home/rocketmq/store"
+      ],
+      "entrypoint": null,
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "user": "0",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "rocketmq-data",
+          "target": "/home/rocketmq/store",
+          "volume": {}
+        }
+      ]
+    },
+    "mysql": {
+      "command": [
+        "--default-authentication-plugin=mysql_native_password",
+        "--sql-mode=NO_ENGINE_SUBSTITUTION",
+        "--server-id=1",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--binlog-expire-logs-seconds=604800"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MYSQL_DATABASE": "hmdp_fault",
+        "MYSQL_ROOT_PASSWORD": "fault_only"
+      },
+      "image": "mysql:8.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mysql-data",
+          "target": "/var/lib/mysql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\src\\main\\resources\\db\\hmdp.sql",
+          "target": "/docker-entrypoint-initdb.d/01-base.sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 60
+      }
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "always"
+      ],
+      "entrypoint": null,
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 20
+      }
+    },
+    "rocketmq": {
+      "command": [
+        "sh",
+        "mqbroker",
+        "-c",
+        "/etc/rocketmq/broker.conf"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms512m -Xmx512m -Xmn128m -XX:MaxDirectMemorySize=256m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\rocketmq\\broker.conf",
+          "target": "/etc/rocketmq/broker.conf",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "rocketmq-data",
+          "target": "/home/rocketmq/store",
+          "volume": {}
+        }
+      ],
+      "depends_on": {
+        "mq-nameserver": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mq-volume-init": {
+          "condition": "service_completed_successfully",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "sh mqadmin clusterList -n mq-nameserver:9876 | grep -q hmdp-broker"
+        ],
+        "timeout": "8s",
+        "interval": "10s",
+        "retries": 30
+      }
+    },
+    "web": {
+      "command": null,
+      "entrypoint": null,
+      "image": "nginx:alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\frontend",
+          "target": "/usr/share/nginx/html",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\nginx-1.18.0\\html\\hmdp\\imgs",
+          "target": "/usr/share/nginx/hmdp-images",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\nginx.conf",
+          "target": "/etc/nginx/conf.d/default.conf",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "java": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 80,
+          "published": "18085",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "mysql-data": {
+      "name": "hmdp-fault-20261206_mysql-data"
+    },
+    "redis-data": {
+      "name": "hmdp-fault-20261206_redis-data"
+    },
+    "rocketmq-data": {
+      "name": "hmdp-fault-20261206_rocketmq-data"
+    },
+    "uploads": {
+      "name": "hmdp-fault-20261206_uploads"
+    }
+  }
+}exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+10	0	0	REVIEW
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json XINFO GROUPS stream.orders
+[{"name":"g1","consumers":1,"pending":0,"last-delivered-id":"1796610028961-0","entries-read":1,"lag":0}]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json SISMEMBER seckill:order:940001 980001
+1
+exec -T redis redis-cli --json HGET seckill:requests:940001 980001
+"668360597032665089"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+10	0	0	FAILED
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json XINFO GROUPS stream.orders
+[{"name":"g1","consumers":1,"pending":0,"last-delivered-id":"1796610028961-0","entries-read":1,"lag":0}]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"10"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json XINFO GROUPS stream.orders
+[{"name":"g1","consumers":1,"pending":0,"last-delivered-id":"1796610035755-0","entries-read":2,"lag":0}]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 19:42.909  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on 1f8ab6b60be0 with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 19:42.919  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 19:53.673  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 19:53.698  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 19:56.039  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2249ms. Found 0 Redis repository interfaces.
+java-1  | 20:01.930  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 20:02.020  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 20:02.020  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 20:03.158  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 20:03.158  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 20019 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 20:12.865  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 20:14.329  INFO 1 --- [sson-netty-4-14] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 20:14.354  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 20:15.617  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 20:15.778  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 20:16.994  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 20:17.306  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 20:17.740  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.266s)
+java-1  | 20:17.764  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 20:17.765  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 20:22.539  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 20:25.499  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 20:25.519  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 20:25.634  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 20:25.798  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 45.284 seconds (JVM running for 48.369)
+java-1  | 20:26.473  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 20:26.474  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 20:26.509  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 35 ms
+java-1  | 20:29.784  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796610028961-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###
+java-1  | 20:29.885  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796610028961-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###
+java-1  | 20:31.087  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796610028961-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###

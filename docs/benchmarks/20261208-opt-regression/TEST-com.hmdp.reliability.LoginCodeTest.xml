@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.reliability.LoginCodeTest" time="0.009" tests="1" errors="0" skipped="0" failures="0"><testcase name="sendAndLoginAreLimitedBeforeGeneratingOrConsumingCode" classname="com.hmdp.reliability.LoginCodeTest" time="0.009" /></testsuite>

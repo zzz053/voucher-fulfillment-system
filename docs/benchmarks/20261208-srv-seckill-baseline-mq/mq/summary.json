@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "threads": 32,
+  "duration_seconds": 30,
+  "initial_stock": 100,
+  "users": 200,
+  "seed": 42,
+  "mq": true,
+  "outcomes": {
+    "newly_accepted": 100,
+    "duplicate": 6511,
+    "sold_out": 6309,
+    "throttled": 15,
+    "business_rejected": 0,
+    "exception": 0
+  },
+  "samples": 12935,
+  "new_admissions_per_second": 3.3333333333333335,
+  "admission_latency_ms": {
+    "0.5": 181,
+    "0.95": 282,
+    "0.99": 323
+  },
+  "fulfillment_commit_latency_ms": {
+    "0.5": 11033,
+    "0.95": 15039,
+    "0.99": 15323
+  },
+  "clock_uncertainty_ms": 84.1776123046875,
+  "final_facts": {
+    "database_remaining": 0,
+    "formal_orders": 100,
+    "creation_events": 1,
+    "reservation_state": "SUCCESS",
+    "redis_remaining": 0,
+    "pending": 0,
+    "group_lag": 0,
+    "order_id": "668840456548777985",
+    "sampled_at": 1796721785.7699878,
+    "fulfillment_task": "201\tDONE\t0"
+  },
+  "limitations": [
+    "finite inventory scenario, not a maximum capacity test",
+    "newly_accepted labels the first client-observed unique ID; verify admission counts against server metrics",
+    "completion is afterCommit callback; clocks corrected using a Redis TIME midpoint estimate",
+    "test-only append logging adds overhead to subsequent work; no concurrent HTTP state polling"
+  ],
+  "rate_limits": {
+    "per_user_per_second": 10,
+    "global_per_second": 1000,
+    "state_query_per_user_per_second": 30
+  }
+}

@@ -1,0 +1,1037 @@
+2026-12-06T13:12:17 config --quiet
+2026-12-06T13:12:19 up -d mysql redis memcached
+ Container hmdp-bench-20261206-smoke-redis-1 Starting 
+ Container hmdp-bench-20261206-smoke-memcached-1 Starting 
+ Container hmdp-bench-20261206-smoke-mysql-1 Starting 
+ Container hmdp-bench-20261206-smoke-redis-1 Started 
+ Container hmdp-bench-20261206-smoke-mysql-1 Started 
+ Container hmdp-bench-20261206-smoke-memcached-1 Started 
+2026-12-06T13:12:20 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T13:12:22 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+hmdp_benchmark
+2026-12-06T13:12:22 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+2026-12-06T13:12:22 exec -T redis redis-cli HSET login:token:<redacted> id 980001 nickName benchmark
+2
+2026-12-06T13:12:23 stop java java2
+ Container hmdp-bench-20261206-smoke-java-1 Stopping 
+ Container hmdp-bench-20261206-smoke-java-1 Stopped 
+2026-12-06T13:12:23 exec -T redis redis-cli FLUSHDB
+OK
+2026-12-06T13:12:23 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+hmdp_benchmark
+2026-12-06T13:12:23 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+2026-12-06T13:12:24 exec -T redis redis-cli HSET login:token:<redacted> id 980001 nickName benchmark
+2
+2026-12-06T13:12:25 up -d --no-deps --force-recreate java
+ Container hmdp-bench-20261206-smoke-java-1 Recreate 
+ Container hmdp-bench-20261206-smoke-java-1 Recreated 
+ Container hmdp-bench-20261206-smoke-java-1 Starting 
+ Container hmdp-bench-20261206-smoke-java-1 Started 
+2026-12-06T13:13:07 config --format json
+{
+  "name": "hmdp-bench-20261206-smoke",
+  "networks": {
+    "default": {
+      "name": "hmdp-bench-20261206-smoke_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "java": {
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "benchmark_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261206-jmeter-smoke-3/redis-mixed-n1-c8-r1/java1",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18081",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "java2": {
+      "profiles": [
+        "dual"
+      ],
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "benchmark_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261206-jmeter-smoke-3/redis-mixed-n1-c8-r1/java2",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18082",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "memcached": {
+      "command": [
+        "memcached",
+        "-m",
+        "64",
+        "-I",
+        "2m"
+      ],
+      "entrypoint": null,
+      "image": "memcached:1.6-alpine",
+      "networks": {
+        "default": null
+      }
+    },
+    "mysql": {
+      "command": [
+        "--default-authentication-plugin=mysql_native_password",
+        "--sql-mode=NO_ENGINE_SUBSTITUTION",
+        "--server-id=1",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--binlog-expire-logs-seconds=604800"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MYSQL_DATABASE": "hmdp_benchmark",
+        "MYSQL_ROOT_PASSWORD": "benchmark_only"
+      },
+      "image": "mysql:8.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mysql-data",
+          "target": "/var/lib/mysql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\src\\main\\resources\\db\\hmdp.sql",
+          "target": "/docker-entrypoint-initdb.d/01-base.sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 60
+      }
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "always"
+      ],
+      "entrypoint": null,
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 20
+      }
+    }
+  },
+  "volumes": {
+    "mysql-data": {
+      "name": "hmdp-bench-20261206-smoke_mysql-data"
+    },
+    "redis-data": {
+      "name": "hmdp-bench-20261206-smoke_redis-data"
+    },
+    "uploads": {
+      "name": "hmdp-bench-20261206-smoke_uploads"
+    }
+  }
+}2026-12-06T13:13:27 logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 12:30.749  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Starting HmDianPingApplication v0.0.1-SNAPSHOT on d6162b9a6cb4 with PID 1 (/workspace/target/hm-dianping-0.0.1-SNAPSHOT.jar started by root in /workspace)
+java-1  | 12:30.756  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : No active profile set, falling back to default profiles: default
+java-1  | 12:42.281  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 12:42.304  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 12:42.628  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 200ms. Found 0 Redis repository interfaces.
+java-1  | 12:47.085  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 12:47.131  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 12:47.131  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 12:47.589  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 12:47.590  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 16392 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 12:56.129  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 12:57.054  INFO 1 --- [sson-netty-4-24] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.19.0.2:6379
+java-1  | 12:57.073  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.19.0.2:6379
+java-1  | 12:58.240  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 12:58.391  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 12:59.156  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 12:59.648  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_benchmark (MySQL 8.0)
+java-1  | 12:59.917  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.113s)
+java-1  | 12:59.934  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_benchmark`: 10
+java-1  | 12:59.935  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_benchmark` is up to date. No migration necessary.
+java-1  | 13:02.149  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 13:03.759  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 13:03.910  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 13:04.078  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Started HmDianPingApplication in 36.676 seconds (JVM running for 38.834)
+java-1  | 13:05.773  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 13:05.773  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 13:05.825  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 52 ms
+2026-12-06T13:13:30 stop java java2
+ Container hmdp-bench-20261206-smoke-java-1 Stopping 
+ Container hmdp-bench-20261206-smoke-java-1 Stopped 
+2026-12-06T13:13:30 exec -T redis redis-cli FLUSHDB
+OK
+2026-12-06T13:13:31 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+hmdp_benchmark
+2026-12-06T13:13:31 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+2026-12-06T13:13:31 exec -T redis redis-cli HSET login:token:<redacted> id 980001 nickName benchmark
+2
+2026-12-06T13:13:32 up -d --no-deps --force-recreate java
+ Container hmdp-bench-20261206-smoke-java-1 Recreate 
+ Container hmdp-bench-20261206-smoke-java-1 Recreated 
+ Container hmdp-bench-20261206-smoke-java-1 Starting 
+ Container hmdp-bench-20261206-smoke-java-1 Started 
+2026-12-06T13:14:12 config --format json
+{
+  "name": "hmdp-bench-20261206-smoke",
+  "networks": {
+    "default": {
+      "name": "hmdp-bench-20261206-smoke_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "java": {
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "local-redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "benchmark_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261206-jmeter-smoke-3/local-redis-mixed-n1-c8-r1/java1",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18081",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "java2": {
+      "profiles": [
+        "dual"
+      ],
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "local-redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "benchmark_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261206-jmeter-smoke-3/local-redis-mixed-n1-c8-r1/java2",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18082",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "memcached": {
+      "command": [
+        "memcached",
+        "-m",
+        "64",
+        "-I",
+        "2m"
+      ],
+      "entrypoint": null,
+      "image": "memcached:1.6-alpine",
+      "networks": {
+        "default": null
+      }
+    },
+    "mysql": {
+      "command": [
+        "--default-authentication-plugin=mysql_native_password",
+        "--sql-mode=NO_ENGINE_SUBSTITUTION",
+        "--server-id=1",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--binlog-expire-logs-seconds=604800"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MYSQL_DATABASE": "hmdp_benchmark",
+        "MYSQL_ROOT_PASSWORD": "benchmark_only"
+      },
+      "image": "mysql:8.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mysql-data",
+          "target": "/var/lib/mysql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\src\\main\\resources\\db\\hmdp.sql",
+          "target": "/docker-entrypoint-initdb.d/01-base.sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 60
+      }
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "always"
+      ],
+      "entrypoint": null,
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 20
+      }
+    }
+  },
+  "volumes": {
+    "mysql-data": {
+      "name": "hmdp-bench-20261206-smoke_mysql-data"
+    },
+    "redis-data": {
+      "name": "hmdp-bench-20261206-smoke_redis-data"
+    },
+    "uploads": {
+      "name": "hmdp-bench-20261206-smoke_uploads"
+    }
+  }
+}2026-12-06T13:14:33 logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 13:37.532  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Starting HmDianPingApplication v0.0.1-SNAPSHOT on 13fae07e0d03 with PID 1 (/workspace/target/hm-dianping-0.0.1-SNAPSHOT.jar started by root in /workspace)
+java-1  | 13:37.539  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : No active profile set, falling back to default profiles: default
+java-1  | 13:49.227  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 13:49.265  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 13:49.717  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 227ms. Found 0 Redis repository interfaces.
+java-1  | 13:54.391  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 13:54.445  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 13:54.446  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 13:54.908  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 13:54.908  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 16935 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 14:03.082  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 14:03.843  INFO 1 --- [sson-netty-4-15] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.19.0.2:6379
+java-1  | 14:03.860  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.19.0.2:6379
+java-1  | 14:05.021  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 14:05.166  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 14:05.947  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 14:06.270  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_benchmark (MySQL 8.0)
+java-1  | 14:06.493  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.100s)
+java-1  | 14:06.508  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_benchmark`: 10
+java-1  | 14:06.509  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_benchmark` is up to date. No migration necessary.
+java-1  | 14:08.678  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 14:10.475  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 14:10.641  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 14:10.843  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Started HmDianPingApplication in 36.335 seconds (JVM running for 38.295)
+java-1  | 14:11.116  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 14:11.117  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 14:11.179  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 62 ms
+2026-12-06T13:14:35 stop java java2
+ Container hmdp-bench-20261206-smoke-java-1 Stopping 
+ Container hmdp-bench-20261206-smoke-java-1 Stopped 
+2026-12-06T13:14:36 exec -T redis redis-cli FLUSHDB
+OK
+2026-12-06T13:14:36 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+hmdp_benchmark
+2026-12-06T13:14:36 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+2026-12-06T13:14:36 exec -T redis redis-cli HSET login:token:<redacted> id 980001 nickName benchmark
+2
+2026-12-06T13:14:37 up -d --no-deps --force-recreate java
+ Container hmdp-bench-20261206-smoke-java-1 Recreate 
+ Container hmdp-bench-20261206-smoke-java-1 Recreated 
+ Container hmdp-bench-20261206-smoke-java-1 Starting 
+ Container hmdp-bench-20261206-smoke-java-1 Started 
+2026-12-06T13:15:18 config --format json
+{
+  "name": "hmdp-bench-20261206-smoke",
+  "networks": {
+    "default": {
+      "name": "hmdp-bench-20261206-smoke_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "java": {
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "full",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "benchmark_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261206-jmeter-smoke-3/full-mixed-n1-c8-r1/java1",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18081",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "java2": {
+      "profiles": [
+        "dual"
+      ],
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xms256m",
+        "-Xmx512m",
+        "-XX:+PrintGCDetails",
+        "-XX:+PrintGCDateStamps",
+        "-Xloggc:/evidence/gc.log",
+        "-jar",
+        "target/hm-dianping-0.0.1-SNAPSHOT.jar"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_RELIABILITY_SCHEDULING_ENABLED": "false",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "full",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_MEMCACHE_ENABLED": "true",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "benchmark_only",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_benchmark?useSSL=false\u0026serverTimezone=UTC\u0026characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261206-jmeter-smoke-3/full-mixed-n1-c8-r1/java2",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "memcached": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18082",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "memcached": {
+      "command": [
+        "memcached",
+        "-m",
+        "64",
+        "-I",
+        "2m"
+      ],
+      "entrypoint": null,
+      "image": "memcached:1.6-alpine",
+      "networks": {
+        "default": null
+      }
+    },
+    "mysql": {
+      "command": [
+        "--default-authentication-plugin=mysql_native_password",
+        "--sql-mode=NO_ENGINE_SUBSTITUTION",
+        "--server-id=1",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--binlog-expire-logs-seconds=604800"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MYSQL_DATABASE": "hmdp_benchmark",
+        "MYSQL_ROOT_PASSWORD": "benchmark_only"
+      },
+      "image": "mysql:8.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mysql-data",
+          "target": "/var/lib/mysql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\src\\main\\resources\\db\\hmdp.sql",
+          "target": "/docker-entrypoint-initdb.d/01-base.sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 60
+      }
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "always"
+      ],
+      "entrypoint": null,
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 20
+      }
+    }
+  },
+  "volumes": {
+    "mysql-data": {
+      "name": "hmdp-bench-20261206-smoke_mysql-data"
+    },
+    "redis-data": {
+      "name": "hmdp-bench-20261206-smoke_redis-data"
+    },
+    "uploads": {
+      "name": "hmdp-bench-20261206-smoke_uploads"
+    }
+  }
+}2026-12-06T13:15:38 logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 14:42.824  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Starting HmDianPingApplication v0.0.1-SNAPSHOT on d3ee49b3bc07 with PID 1 (/workspace/target/hm-dianping-0.0.1-SNAPSHOT.jar started by root in /workspace)
+java-1  | 14:42.831  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : No active profile set, falling back to default profiles: default
+java-1  | 14:54.771  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 14:54.796  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 14:55.146  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 224ms. Found 0 Redis repository interfaces.
+java-1  | 14:59.609  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 14:59.659  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 14:59.659  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 15:00.102  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 15:00.102  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 16835 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 15:07.701  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 15:08.485  INFO 1 --- [sson-netty-4-14] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.19.0.2:6379
+java-1  | 15:08.501  INFO 1 --- [sson-netty-4-19] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.19.0.2:6379
+java-1  | 15:09.775  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 15:09.920  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 15:10.728  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 15:11.039  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_benchmark (MySQL 8.0)
+java-1  | 15:11.284  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.096s)
+java-1  | 15:11.299  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_benchmark`: 10
+java-1  | 15:11.300  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_benchmark` is up to date. No migration necessary.
+java-1  | 15:13.337  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 15:14.970  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 15:15.121  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 15:15.313  INFO 1 --- [           main] com.hmdp.HmDianPingApplication           : Started HmDianPingApplication in 35.42 seconds (JVM running for 37.453)
+java-1  | 15:16.449  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 15:16.449  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 15:16.510  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 61 ms
+java-1  | 2026-12-06 04:15:16.928 INFO net.spy.memcached.MemcachedConnection:  Setting retryQueueSize to -1
+java-1  | 2026-12-06 04:15:16.948 INFO net.spy.memcached.MemcachedConnection:  Added {QA sa=memcached/172.19.0.4:11211, #Rops=0, #Wops=0, #iq=0, topRop=null, topWop=null, toWrite=0, interested=0} to connect queue
+2026-12-06T13:15:41 stop java java2
+ Container hmdp-bench-20261206-smoke-java-1 Stopping 
+ Container hmdp-bench-20261206-smoke-java-1 Stopped 

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="com.hmdp.cache.CanalBatchTest" time="0.088" tests="3" errors="0" skipped="0" failures="0"><testcase name="checkpointAndAckFollowSuccessfulProjectionButFailureRollsBack" classname="com.hmdp.cache.CanalBatchTest" time="0.085" /><testcase name="checkpointFailureAlsoLeavesBatchUnacknowledged" classname="com.hmdp.cache.CanalBatchTest" time="0.002" /><testcase name="excludedTransactionBatchDoesNotCreateCheckpointFeedbackLoop" classname="com.hmdp.cache.CanalBatchTest" time="0.001" /></testsuite>

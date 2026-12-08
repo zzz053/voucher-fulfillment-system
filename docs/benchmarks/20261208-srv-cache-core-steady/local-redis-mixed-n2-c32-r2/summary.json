@@ -1,0 +1,23 @@
+{
+  "measurement_seconds": 60,
+  "window_start_ms": 1796725049790,
+  "window_end_ms": 1796725109790,
+  "samples": 197282,
+  "successes": 197282,
+  "errors": 0,
+  "error_rate": 0.0,
+  "successful_qps": 3288.0333333333333,
+  "failure_categories": {},
+  "latency_all_ms": {
+    "0.5": 1,
+    "0.95": 81,
+    "0.99": 86
+  },
+  "latency_success_ms": {
+    "0.5": 1,
+    "0.95": 81,
+    "0.99": 86
+  },
+  "update_attempts": 0,
+  "update_errors": 0
+}

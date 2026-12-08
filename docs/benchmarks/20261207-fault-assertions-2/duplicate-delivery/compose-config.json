@@ -1,0 +1,357 @@
+{
+  "name": "hmdp-fault-20261206",
+  "networks": {
+    "default": {
+      "name": "hmdp-fault-20261206_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "java": {
+      "cpus": 2,
+      "command": [
+        "java",
+        "-Xmx384m",
+        "-cp",
+        "target/test-classes:target/classes:target/upgrade-libs/*",
+        "com.hmdp.fault.FaultWorkerMain"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CITYLENS_CATALOG_ADMIN_IDS": "980001",
+        "CITYLENS_PAYMENT_MOCK_ENABLED": "false",
+        "CITYLENS_RELIABILITY_CLAIM_IDLE_MS": "250",
+        "CITYLENS_RELIABILITY_MAX_DELIVERIES": "3",
+        "HMDP_ANALYTICS_ENABLED": "false",
+        "HMDP_CACHE_MODE": "local-redis",
+        "HMDP_CDC_ENABLED": "false",
+        "HMDP_CDC_HOST": "canal",
+        "HMDP_CDC_SCHEMA": "hmdp",
+        "HMDP_EXPERIENCE_ENABLED": "true",
+        "HMDP_FAULT_POINT": "",
+        "HMDP_FAULT_TRACE": "false",
+        "HMDP_KAFKA_SERVERS": "kafka:9092",
+        "HMDP_MEMCACHE_ENABLED": "false",
+        "HMDP_MEMCACHE_HOST": "memcached",
+        "HMDP_MONITOR_TOKEN": "<redacted>",
+        "HMDP_MQ_ENABLED": "false",
+        "HMDP_MQ_GROUP_PREFIX": "fault-acceptance",
+        "HMDP_MQ_LEASE_SECONDS": "10",
+        "HMDP_MQ_NAMESERVER": "mq-nameserver:9876",
+        "HMDP_MQ_SECKILL_ENABLED": "false",
+        "HMDP_UPLOAD_DIR": "/uploads",
+        "LOGGING_LEVEL_COM_HMDP": "info",
+        "SPRING_DATASOURCE_PASSWORD": "<redacted>",
+        "SPRING_DATASOURCE_URL": "jdbc:mysql://mysql:3306/hmdp_fault?useSSL=false&serverTimezone=UTC&characterEncoding=utf8",
+        "SPRING_DATASOURCE_USERNAME": "root",
+        "SPRING_REDIS_HOST": "redis",
+        "SPRING_REDIS_PASSWORD": "<redacted>",
+        "SPRING_REDIS_PORT": "6379"
+      },
+      "image": "maven:3.9-eclipse-temurin-8",
+      "mem_limit": "805306368",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping",
+          "target": "/workspace",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:/hm-dianping/docs/benchmarks/20261207-fault-assertions-2/duplicate-delivery/java1",
+          "target": "/evidence",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "uploads",
+          "target": "/uploads",
+          "volume": {}
+        }
+      ],
+      "working_dir": "/workspace",
+      "depends_on": {
+        "mq-init": {
+          "condition": "service_completed_successfully",
+          "required": true
+        },
+        "mysql": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8081,
+          "published": "18083",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "mq-init": {
+      "command": [
+        "sh",
+        "/etc/rocketmq/init.sh"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms64m -Xmx128m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\rocketmq\\init.sh",
+          "target": "/etc/rocketmq/init.sh",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "rocketmq": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      }
+    },
+    "mq-nameserver": {
+      "command": [
+        "sh",
+        "mqnamesrv"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms128m -Xmx128m -Xmn64m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64"
+    },
+    "mq-volume-init": {
+      "command": [
+        "sh",
+        "-c",
+        "chown rocketmq:rocketmq /home/rocketmq/store"
+      ],
+      "entrypoint": null,
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "user": "0",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "rocketmq-data",
+          "target": "/home/rocketmq/store",
+          "volume": {}
+        }
+      ]
+    },
+    "mysql": {
+      "command": [
+        "--default-authentication-plugin=mysql_native_password",
+        "--sql-mode=NO_ENGINE_SUBSTITUTION",
+        "--server-id=1",
+        "--log-bin=mysql-bin",
+        "--binlog-format=ROW",
+        "--binlog-row-image=FULL",
+        "--binlog-expire-logs-seconds=604800"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MYSQL_DATABASE": "hmdp_fault",
+        "MYSQL_ROOT_PASSWORD": "<redacted>"
+      },
+      "image": "mysql:8.0",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mysql-data",
+          "target": "/var/lib/mysql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\src\\main\\resources\\db\\hmdp.sql",
+          "target": "/docker-entrypoint-initdb.d/01-base.sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 60
+      }
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--appendfsync",
+        "always"
+      ],
+      "entrypoint": null,
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 20
+      }
+    },
+    "rocketmq": {
+      "command": [
+        "sh",
+        "mqbroker",
+        "-c",
+        "/etc/rocketmq/broker.conf"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAVA_OPT_EXT": "-Xms512m -Xmx512m -Xmn128m -XX:MaxDirectMemorySize=256m"
+      },
+      "image": "apache/rocketmq:5.3.2",
+      "networks": {
+        "default": null
+      },
+      "platform": "linux/amd64",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\rocketmq\\broker.conf",
+          "target": "/etc/rocketmq/broker.conf",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "rocketmq-data",
+          "target": "/home/rocketmq/store",
+          "volume": {}
+        }
+      ],
+      "depends_on": {
+        "mq-nameserver": {
+          "condition": "service_started",
+          "required": true
+        },
+        "mq-volume-init": {
+          "condition": "service_completed_successfully",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "sh mqadmin clusterList -n mq-nameserver:9876 | grep -q hmdp-broker"
+        ],
+        "timeout": "8s",
+        "interval": "10s",
+        "retries": 30
+      }
+    },
+    "web": {
+      "command": null,
+      "entrypoint": null,
+      "image": "nginx:alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\frontend",
+          "target": "/usr/share/nginx/html",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\nginx-1.18.0\\html\\hmdp\\imgs",
+          "target": "/usr/share/nginx/hmdp-images",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\hm-dianping\\dev\\nginx.conf",
+          "target": "/etc/nginx/conf.d/default.conf",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "java": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 80,
+          "published": "18085",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "mysql-data": {
+      "name": "hmdp-fault-20261206_mysql-data"
+    },
+    "redis-data": {
+      "name": "hmdp-fault-20261206_redis-data"
+    },
+    "rocketmq-data": {
+      "name": "hmdp-fault-20261206_rocketmq-data"
+    },
+    "uploads": {
+      "name": "hmdp-fault-20261206_uploads"
+    }
+  }
+}

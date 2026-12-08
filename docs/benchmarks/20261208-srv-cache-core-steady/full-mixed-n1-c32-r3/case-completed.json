@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "sha256": {
+    "summary.json": "451a77b3d3e76e2f531d76c0b8988beb8a0b524a3ebcd95b52e5c107f7b6dbf4",
+    "results.jtl": "2b71ebb97edb9ea4025d1962d12eaa15432bd594beb5789fc5bfee9b3970ab15",
+    "measurement.jtl": "d4e3562ab181f9ce0fda471ebad905ad05738cff008d30eed7ded86e1f8e1f6b",
+    "plan.jmx": "553a42c094f7af727710d4d92c3d12495a612a032ee5be371778b177692838b6",
+    "parameters.json": "60f35f79ed8edbf1316d5a1cb4a05fb4097b90c82da11e5103bed72bae2727ab",
+    "report/index.html": "f0fec626b077dc3f87ffc67ee34daf76743250e56fde574b315430da90efd866"
+  }
+}

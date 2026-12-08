@@ -1,0 +1,89 @@
+{
+  "counters": {
+    "jvm_gc_pause_seconds_count": 146.0,
+    "jvm_gc_pause_seconds_sum": 1.443,
+    "cache:jvm:hit": 158817.0,
+    "cache:redis:hit": 1997.0,
+    "cache:mysql:load": 0,
+    "cache:jvm:miss": 13920.0,
+    "cache:memcache:miss": 1997.0,
+    "cache:redis:miss": 0,
+    "cache:scope:miss": 172734.0,
+    "cache:memcache:hit": 11699.0
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.9194150645200507,
+    "memcache": 0.8541910046728972,
+    "redis": 1.0
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java2-1": {
+      "samples": 6,
+      "cpu_percent_mean": 200.98166666666668,
+      "cpu_percent_max": 203.24,
+      "memory_usage_observed": [
+        "326MiB / 768MiB",
+        "335.4MiB / 768MiB",
+        "328.2MiB / 768MiB",
+        "342MiB / 768MiB",
+        "336.6MiB / 768MiB",
+        "339.3MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 200.53,
+      "cpu_percent_max": 202.65,
+      "memory_usage_observed": [
+        "327.2MiB / 768MiB",
+        "343.8MiB / 768MiB",
+        "344.2MiB / 768MiB",
+        "332.4MiB / 768MiB",
+        "342.8MiB / 768MiB",
+        "340.4MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.5666666666666667,
+      "cpu_percent_max": 0.62,
+      "memory_usage_observed": [
+        "529.1MiB / 31.11GiB",
+        "529.1MiB / 31.11GiB",
+        "529.1MiB / 31.11GiB",
+        "529.1MiB / 31.11GiB",
+        "529.1MiB / 31.11GiB",
+        "529.1MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 5.121666666666666,
+      "cpu_percent_max": 7.77,
+      "memory_usage_observed": [
+        "5.801MiB / 31.11GiB",
+        "5.82MiB / 31.11GiB",
+        "5.781MiB / 31.11GiB",
+        "5.875MiB / 31.11GiB",
+        "5.762MiB / 31.11GiB",
+        "5.816MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 2.47,
+      "cpu_percent_max": 2.8,
+      "memory_usage_observed": [
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB",
+        "3.434MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

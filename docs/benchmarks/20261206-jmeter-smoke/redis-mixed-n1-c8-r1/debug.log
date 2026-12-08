@@ -1,0 +1,66 @@
+2026-12-06 12:51:12,680 INFO o.a.j.u.JMeterUtils: Setting Locale to zh_CN
+2026-12-06 12:51:12,693 INFO o.a.j.JMeter: Loading user properties from: D:\tools\apache-jmeter-5.6.3\bin\user.properties
+2026-12-06 12:51:12,693 INFO o.a.j.JMeter: Loading system properties from: D:\tools\apache-jmeter-5.6.3\bin\system.properties
+2026-12-06 12:51:12,693 INFO o.a.j.JMeter: Setting JMeter property: threads=2
+2026-12-06 12:51:12,693 INFO o.a.j.JMeter: Setting JMeter property: duration=8
+2026-12-06 12:51:12,693 INFO o.a.j.JMeter: Setting JMeter property: instances=1
+2026-12-06 12:51:12,693 INFO o.a.j.JMeter: Setting JMeter property: scenario=mixed
+2026-12-06 12:51:12,693 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.output_format=csv
+2026-12-06 12:51:12,694 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.timestamp_format=ms
+2026-12-06 12:51:12,694 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.response_data.on_error=false
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: java.version=1.8.0_392
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: os.name=Windows 10
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: os.version=10.0
+2026-12-06 12:51:12,698 INFO o.a.j.JMeter: file.encoding=GBK
+2026-12-06 12:51:12,699 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-06 12:51:12,699 INFO o.a.j.JMeter: Max memory     =716177408
+2026-12-06 12:51:12,699 INFO o.a.j.JMeter: Available Processors =12
+2026-12-06 12:51:12,704 INFO o.a.j.JMeter: Default Locale=中文 (中国)
+2026-12-06 12:51:12,704 INFO o.a.j.JMeter: JMeter  Locale=中文 (中国)
+2026-12-06 12:51:12,704 INFO o.a.j.JMeter: JMeterHome=D:\tools\apache-jmeter-5.6.3
+2026-12-06 12:51:12,704 INFO o.a.j.JMeter: user.dir  =D:\hm-dianping
+2026-12-06 12:51:12,704 INFO o.a.j.JMeter: PWD       =D:\hm-dianping
+2026-12-06 12:51:12,705 INFO o.a.j.JMeter: IP: 198.18.0.1 Name: LAPTOP-I72HU4DJ FullName: LAPTOP-I72HU4DJ
+2026-12-06 12:51:12,716 INFO o.a.j.s.FileServer: Default base='D:\hm-dianping'
+2026-12-06 12:51:12,718 INFO o.a.j.s.FileServer: Set new base='D:\hm-dianping\docs\benchmarks\20261206-jmeter-smoke\redis-mixed-n1-c8-r1'
+2026-12-06 12:51:12,805 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-06 12:51:12,819 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-06 12:51:12,822 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-06 12:51:12,828 INFO o.a.j.s.SaveService: Loading file: D:\hm-dianping\docs\benchmarks\20261206-jmeter-smoke\redis-mixed-n1-c8-r1\plan.jmx
+2026-12-06 12:51:12,877 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 12:51:12,877 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 12:51:12,877 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 12:51:12,877 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 12:51:12,877 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-06 12:51:12,877 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-06 12:51:13,104 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-06 12:51:13,118 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-06 12:51:13,118 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-06 12:51:13,118 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-06 12:51:13,123 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-06 12:51:13,123 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-06 12:51:13,574 INFO o.a.j.JMeter: 正在运行的测试 (1796529073574)
+2026-12-06 12:51:13,648 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Readers
+2026-12-06 12:51:13,648 INFO o.a.j.e.StandardJMeterEngine: Starting 2 threads for group Readers.
+2026-12-06 12:51:13,649 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-06 12:51:13,649 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=2 ramp-up=5 delayedStart=false
+2026-12-06 12:51:13,652 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-06 12:51:13,652 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-06 12:51:13,653 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-1
+2026-12-06 12:51:14,246 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = LAPTOP-I72HU4DJ
+2026-12-06 12:51:14,258 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-06 12:51:14,259 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-06 12:51:14,259 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-06 12:51:14,259 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-06 12:51:14,259 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-06 12:51:16,150 INFO o.a.j.t.JMeterThread: Thread started: Readers 1-2
+2026-12-06 12:51:21,652 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-2
+2026-12-06 12:51:21,652 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-2
+2026-12-06 12:51:21,659 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Readers 1-1
+2026-12-06 12:51:21,659 INFO o.a.j.t.JMeterThread: Thread finished: Readers 1-1
+2026-12-06 12:51:21,659 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-06 12:51:21,663 INFO o.a.j.r.Summariser: summary =   1471 in 00:00:08 =  181.9/s Avg:     8 Min:     1 Max:    78 Err:     0 (0.00%)

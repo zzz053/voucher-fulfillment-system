@@ -1,0 +1,246 @@
+up -d java
+ Container hmdp-fault-20261206-redis-1 Running 
+ Container hmdp-fault-20261206-mq-nameserver-1 Running 
+ Container hmdp-fault-20261206-rocketmq-1 Running 
+ Container hmdp-fault-20261206-mysql-1 Running 
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-mq-volume-init-1 Starting 
+ Container hmdp-fault-20261206-mysql-1 Waiting 
+ Container hmdp-fault-20261206-redis-1 Waiting 
+ Container hmdp-fault-20261206-mysql-1 Healthy 
+ Container hmdp-fault-20261206-redis-1 Healthy 
+ Container hmdp-fault-20261206-mq-volume-init-1 Started 
+ Container hmdp-fault-20261206-mq-volume-init-1 Waiting 
+ Container hmdp-fault-20261206-mq-volume-init-1 Exited 
+ Container hmdp-fault-20261206-rocketmq-1 Waiting 
+ Container hmdp-fault-20261206-rocketmq-1 Healthy 
+ Container hmdp-fault-20261206-mq-init-1 Starting 
+ Container hmdp-fault-20261206-mq-init-1 Started 
+ Container hmdp-fault-20261206-mq-init-1 Waiting 
+ Container hmdp-fault-20261206-mq-init-1 Exited 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796531097499 end 1796534757499
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json SET seckill:stock:940001 100
+"OK"
+exec -T redis redis-cli
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2
+2

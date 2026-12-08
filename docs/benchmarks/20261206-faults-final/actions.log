@@ -1,0 +1,675 @@
+up -d java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-mq-nameserver-1 Starting 
+ Container hmdp-fault-20261206-mq-volume-init-1 Starting 
+ Container hmdp-fault-20261206-mysql-1 Starting 
+ Container hmdp-fault-20261206-redis-1 Starting 
+ Container hmdp-fault-20261206-mq-volume-init-1 Started 
+ Container hmdp-fault-20261206-mq-volume-init-1 Waiting 
+ Container hmdp-fault-20261206-mq-volume-init-1 Exited 
+ Container hmdp-fault-20261206-mq-nameserver-1 Started 
+ Container hmdp-fault-20261206-rocketmq-1 Starting 
+ Container hmdp-fault-20261206-mysql-1 Started 
+ Container hmdp-fault-20261206-mysql-1 Waiting 
+ Container hmdp-fault-20261206-redis-1 Started 
+ Container hmdp-fault-20261206-redis-1 Waiting 
+ Container hmdp-fault-20261206-rocketmq-1 Started 
+ Container hmdp-fault-20261206-rocketmq-1 Waiting 
+ Container hmdp-fault-20261206-mysql-1 Healthy 
+ Container hmdp-fault-20261206-redis-1 Healthy 
+ Container hmdp-fault-20261206-rocketmq-1 Healthy 
+ Container hmdp-fault-20261206-mq-init-1 Starting 
+ Container hmdp-fault-20261206-mq-init-1 Started 
+ Container hmdp-fault-20261206-mq-init-1 Waiting 
+ Container hmdp-fault-20261206-mq-init-1 Exited 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796530589785 end 1796534249785
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+10	0	0	NULL
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[1,"1796530682756-0","1796530682756-0",[["worker-8d8b96ae-13c8-4d3f-bc00-8df2ac49a861","1"]]]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 17:35.042  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on e40a09dfbb7b with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 17:35.051  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 17:41.895  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 17:41.909  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 17:43.532  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1571ms. Found 0 Redis repository interfaces.
+java-1  | 17:46.908  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 17:46.942  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 17:46.942  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 17:47.429  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 17:47.429  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12216 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 17:53.742  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 17:54.662  INFO 1 --- [sson-netty-4-14] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 17:54.677  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 17:55.649  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 17:55.723  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 17:56.473  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 17:56.617  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 17:56.923  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.212s)
+java-1  | 17:56.939  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 17:56.940  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 17:59.384  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 18:00.899  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 18:00.919  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 18:01.046  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 18:01.204  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 27.914 seconds (JVM running for 29.973)
+java-1  | 18:01.817  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 18:01.818  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 18:01.836  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 18 ms
+kill -s SIGKILL java
+ Container hmdp-fault-20261206-java-1 Killing 
+ Container hmdp-fault-20261206-java-1 Killed 
+ps -aq java
+e40a09dfbb7b4ed0f0a1e7b03daf7ac6879be89b921d8655ca3c023c7a0f50b4
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 18:10.730  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on 83d7d2f86339 with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 18:10.739  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 18:17.391  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 18:17.404  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 18:19.041  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1583ms. Found 0 Redis repository interfaces.
+java-1  | 18:22.498  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 18:22.533  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 18:22.533  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 18:23.070  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 18:23.070  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12169 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 18:29.188  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 18:30.045  INFO 1 --- [sson-netty-4-24] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 18:30.062  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 18:30.910  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 18:31.022  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 18:31.942  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 18:32.086  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 18:32.327  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.173s)
+java-1  | 18:32.341  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 18:32.342  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 18:34.210  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 18:35.935  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 18:35.958  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 18:36.099  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 18:36.241  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 27.233 seconds (JVM running for 29.441)
+java-1  | 18:36.456  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 18:36.456  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 18:36.476  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 19 ms
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796530661786 end 1796534321786
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[1,"1796530755570-0","1796530755570-0",[["worker-35be98aa-d512-447f-a2ae-e6b6f87fd1f5","1"]]]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 18:46.989  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on cd1ece015860 with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 18:47.000  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 18:53.975  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 18:53.989  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 18:55.600  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1559ms. Found 0 Redis repository interfaces.
+java-1  | 18:59.013  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 18:59.045  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 18:59.045  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 18:59.536  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 18:59.536  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12347 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 19:05.671  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 19:06.702  INFO 1 --- [sson-netty-4-22] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 19:06.721  INFO 1 --- [sson-netty-4-18] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 19:08.044  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 19:08.143  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 19:09.255  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 19:09.398  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 19:09.631  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.167s)
+java-1  | 19:09.646  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 19:09.647  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 19:12.236  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 19:13.900  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 19:13.921  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 19:14.039  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 19:14.181  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 29.093 seconds (JVM running for 31.162)
+java-1  | 19:14.641  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 19:14.641  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 19:14.661  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 20 ms
+kill -s SIGKILL java
+ Container hmdp-fault-20261206-java-1 Killing 
+ Container hmdp-fault-20261206-java-1 Killed 
+ps -aq java
+cd1ece015860b4f2a06a5e8a989e1d52fe2b8f1ef2eec24650e2c5ccab9b6941
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 19:23.802  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on cc1b6f7e676b with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 19:23.811  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 19:30.560  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 19:30.572  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 19:32.335  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1710ms. Found 0 Redis repository interfaces.
+java-1  | 19:35.748  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 19:35.785  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 19:35.785  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 19:36.291  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 19:36.291  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12307 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 19:42.590  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 19:43.432  INFO 1 --- [sson-netty-4-24] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 19:43.448  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 19:44.473  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 19:44.592  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 19:45.394  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 19:45.539  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 19:45.807  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.192s)
+java-1  | 19:45.825  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 19:45.825  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 19:48.116  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 19:49.682  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 19:49.699  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 19:49.789  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 19:49.925  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 27.86 seconds (JVM running for 29.897)
+java-1  | 19:50.597  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 19:50.598  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 19:50.616  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 18 ms
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796530735591 end 1796534395591
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+10	0	0	PROCESSING
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+11	SENDING	0	ed6bfc0c-2bde-4042-9cae-6162fc5a5b14	2026-12-06 04:20:39.050
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 20:01.104  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on 91e8ff8aaead with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 20:01.112  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 20:07.998  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 20:08.014  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 20:09.630  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1562ms. Found 0 Redis repository interfaces.
+java-1  | 20:12.813  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 20:12.848  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 20:12.848  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 20:13.379  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 20:13.379  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12095 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 20:19.854  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 20:20.733  INFO 1 --- [sson-netty-4-14] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 20:20.746  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 20:21.655  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 20:21.819  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 20:22.757  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 20:22.912  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 20:23.134  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.159s)
+java-1  | 20:23.148  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 20:23.149  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 20:25.051  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 20:26.583  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 20:26.602  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 20:26.707  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 20:27.739  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 20:27.740  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 20:27.770  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 30 ms
+java-1  | 20:29.056  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 29.866 seconds (JVM running for 31.969)
+kill -s SIGKILL java
+ Container hmdp-fault-20261206-java-1 Killing 
+ Container hmdp-fault-20261206-java-1 Killed 
+ps -aq java
+91e8ff8aaeadd0d101ddbcc1fdd19f0cb899f1a9d43bc866893de5320f7f2d23
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+11	DONE	0		
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+11	DONE	0		
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 20:36.779  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on c2ce5b89890a with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 20:36.790  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 20:43.739  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 20:43.754  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 20:45.404  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1594ms. Found 0 Redis repository interfaces.
+java-1  | 20:48.737  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 20:48.776  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 20:48.776  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 20:49.319  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 20:49.319  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12293 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 20:55.381  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 20:56.394  INFO 1 --- [sson-netty-4-14] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 20:56.411  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 20:57.316  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 20:57.461  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 20:58.426  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 20:58.555  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 20:58.791  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.176s)
+java-1  | 20:58.808  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 20:58.809  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 21:00.753  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 21:02.143  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 21:02.162  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 21:02.261  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 21:02.605  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 21:02.605  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 21:02.627  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 22 ms
+java-1  | 21:04.517  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 29.474 seconds (JVM running for 31.473)
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796530811297 end 1796534471297
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+stop rocketmq
+ Container hmdp-fault-20261206-rocketmq-1 Stopping 
+ Container hmdp-fault-20261206-rocketmq-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+0
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+1
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+10	0	0	PROCESSING
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+13	PENDING	2		
+up -d rocketmq
+ Container hmdp-fault-20261206-mq-nameserver-1 Running 
+ Container hmdp-fault-20261206-mq-volume-init-1 Starting 
+ Container hmdp-fault-20261206-mq-volume-init-1 Started 
+ Container hmdp-fault-20261206-mq-volume-init-1 Waiting 
+ Container hmdp-fault-20261206-mq-volume-init-1 Exited 
+ Container hmdp-fault-20261206-rocketmq-1 Starting 
+ Container hmdp-fault-20261206-rocketmq-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+13	DONE	4		
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 21:16.446  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on edfa467d44b9 with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 21:16.455  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 21:23.909  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 21:23.927  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 21:25.642  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1647ms. Found 0 Redis repository interfaces.
+java-1  | 21:29.016  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 21:29.057  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 21:29.057  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 21:29.588  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 21:29.588  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12973 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 21:35.975  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 21:36.867  INFO 1 --- [sson-netty-4-24] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 21:36.893  INFO 1 --- [sson-netty-4-20] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 21:37.879  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 21:38.052  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 21:38.950  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 21:39.102  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 21:39.335  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.164s)
+java-1  | 21:39.352  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 21:39.353  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 21:41.196  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 21:42.667  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 21:42.687  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 21:42.796  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 21:43.188  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 21:43.188  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 21:43.210  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 22 ms
+java-1  | 21:44.772  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 30.131 seconds (JVM running for 32.14)
+java-1  | 21:47.896  WARN 1 --- [   scheduling-1] c.h.service.impl.OutboxRelayServiceImpl  : 事件 13 投递失败，将按原事件号重试: IllegalStateException: RocketMQ 投递结果未确认
+java-1  | 21:49.954  WARN 1 --- [   scheduling-1] c.h.service.impl.OutboxRelayServiceImpl  : 事件 13 投递失败，将按原事件号重试: IllegalStateException: RocketMQ 投递结果未确认
+java-1  | 21:54.014  WARN 1 --- [   scheduling-1] c.h.service.impl.OutboxRelayServiceImpl  : 事件 13 投递失败，将按原事件号重试: IllegalStateException: RocketMQ 投递结果未确认
+java-1  | 22:01.084  WARN 1 --- [   scheduling-1] c.h.service.impl.OutboxRelayServiceImpl  : 事件 13 投递失败，将按原事件号重试: IllegalStateException: RocketMQ 投递结果未确认
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796530881633 end 1796534541633
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T redis redis-cli --json XADD stream.orders * id 668021062688047105 userId 980001 voucherId 940001 claimMode FREE
+"1796530976001-0"
+exec -T redis redis-cli --json XADD stream.orders * id 668021062688047105 userId 980001 voucherId 940001 claimMode FREE
+"1796530976258-0"
+exec -T redis redis-cli --json XADD stream.orders * id 668021062688047105 userId 980001 voucherId 940001 claimMode FREE
+"1796530976498-0"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T redis redis-cli --json FLUSHDB
+"OK"
+exec -T redis redis-cli --json SET seckill:stock:940001 10
+"OK"
+exec -T redis redis-cli --json HSET seckill:activity:940001 state ACTIVE claimMode FREE begin 1796530923653 end 1796534583653
+4
+exec -T redis redis-cli --json HSET login:token:<redacted> id 980001 nickName fault-acceptance
+2
+up -d --no-deps --force-recreate java
+ Container hmdp-fault-20261206-java-1 Recreate 
+ Container hmdp-fault-20261206-java-1 Recreated 
+ Container hmdp-fault-20261206-java-1 Starting 
+ Container hmdp-fault-20261206-java-1 Started 
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+10	0	0	REVIEW
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+10	0	0	FAILED
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"10"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+9	1	1	SUCCESS
+exec -T redis redis-cli --json XPENDING stream.orders g1
+[0,null,null,null]
+exec -T redis redis-cli --json GET seckill:stock:940001
+"9"
+exec -T -e MYSQL_PWD=fault_only mysql mysql -uroot -N hmdp_fault
+logs --no-color java
+java-1  | 
+java-1  |   .   ____          _            __ _ _
+java-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+java-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+java-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+java-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+java-1  |  =========|_|==============|___/=/_/_/_/
+java-1  |  :: Spring Boot ::       (v2.3.12.RELEASE)
+java-1  | 
+java-1  | 23:08.957  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Starting FaultWorkerMain on 85c368fe6221 with PID 1 (/workspace/target/test-classes started by root in /workspace)
+java-1  | 23:08.966  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : The following profiles are active: fault-test
+java-1  | 23:15.751  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode!
+java-1  | 23:15.766  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+java-1  | 23:17.526  INFO 1 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1702ms. Found 0 Redis repository interfaces.
+java-1  | 23:20.974  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+java-1  | 23:21.011  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+java-1  | 23:21.011  INFO 1 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+java-1  | 23:21.592  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+java-1  | 23:21.593  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12449 ms
+java-1  |  _ _   |_  _ _|_. ___ _ |    _ 
+java-1  | | | |\/|_)(_| | |_\  |_)||_|_\ 
+java-1  |      /               |         
+java-1  |                         3.4.3 
+java-1  | 23:27.763  INFO 1 --- [           main] org.redisson.Version                     : Redisson 3.13.6
+java-1  | 23:28.604  INFO 1 --- [sson-netty-4-24] o.r.c.pool.MasterPubSubConnectionPool    : 1 connections initialized for redis/172.20.0.4:6379
+java-1  | 23:28.619  INFO 1 --- [sson-netty-4-19] o.r.c.pool.MasterConnectionPool          : 24 connections initialized for redis/172.20.0.4:6379
+java-1  | 23:29.486  INFO 1 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 6.4.4 by Redgate
+java-1  | 23:29.569  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+java-1  | 23:30.445  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+java-1  | 23:30.581  INFO 1 --- [           main] o.f.c.internal.database.DatabaseFactory  : Database: jdbc:mysql://mysql:3306/hmdp_fault (MySQL 8.0)
+java-1  | 23:30.817  INFO 1 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.170s)
+java-1  | 23:30.835  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `hmdp_fault`: 10
+java-1  | 23:30.835  INFO 1 --- [           main] o.f.core.internal.command.DbMigrate      : Schema `hmdp_fault` is up to date. No migration necessary.
+java-1  | 23:32.921  INFO 1 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+java-1  | 23:34.499  INFO 1 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+java-1  | 23:34.518  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+java-1  | 23:34.635  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+java-1  | 23:34.790  INFO 1 --- [           main] com.hmdp.fault.FaultWorkerMain           : Started FaultWorkerMain in 27.611 seconds (JVM running for 29.783)
+java-1  | 23:35.646  INFO 1 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+java-1  | 23:35.646  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+java-1  | 23:35.664  INFO 1 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 18 ms
+java-1  | 23:37.304  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796531016770-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###
+java-1  | 23:37.387  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796531016770-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###
+java-1  | 23:38.566  WARN 1 --- [eckill-consumer] c.hmdp.service.impl.SeckillServiceImpl   : 订单消息 1796531016770-0 执行失败: 
+java-1  | ### Error updating database.  Cause: java.sql.SQLException: isolated insert fault
+java-1  | ### The error may exist in com/hmdp/mapper/VoucherOrderMapper.java (best guess)
+java-1  | ### The error may involve com.hmdp.mapper.VoucherOrderMapper.insert-Inline
+java-1  | ### The error occurred while setting parameters
+java-1  | ### SQL: INSERT INTO tb_voucher_order  ( id, user_id, voucher_id, pay_value_snapshot, title_snapshot, rules_snapshot, voucher_type_snapshot,  shop_id_snapshot,  status )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,  ?,  ? )
+java-1  | ###
+stop java
+ Container hmdp-fault-20261206-java-1 Stopping 
+ Container hmdp-fault-20261206-java-1 Stopped 

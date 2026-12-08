@@ -1,0 +1,77 @@
+{
+  "counters": {
+    "invalidations:bucket": 195.0,
+    "jvm_gc_pause_seconds_count": 50.0,
+    "jvm_gc_pause_seconds_sum": 0.4889999999999999,
+    "cache:jvm:hit": 49679.0,
+    "cache:redis:hit": 1689.0,
+    "cache:mysql:load": 192.0,
+    "cache:jvm:miss": 6743.0,
+    "cache:memcache:miss": 1880.0,
+    "cache:redis:miss": 470.0,
+    "cache:scope:miss": 56422.0,
+    "cache:memcache:hit": 3948.0
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.8804898798341073,
+    "memcache": 0.6774193548387096,
+    "redis": 0.7823066234367763
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 206.145,
+      "cpu_percent_max": 218.99,
+      "memory_usage_observed": [
+        "349.9MiB / 768MiB",
+        "357.6MiB / 768MiB",
+        "365.2MiB / 768MiB",
+        "367.9MiB / 768MiB",
+        "381.1MiB / 768MiB",
+        "381.4MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 3.54,
+      "cpu_percent_max": 8.55,
+      "memory_usage_observed": [
+        "451.4MiB / 31.11GiB",
+        "451.4MiB / 31.11GiB",
+        "451.4MiB / 31.11GiB",
+        "451.4MiB / 31.11GiB",
+        "451.5MiB / 31.11GiB",
+        "451.4MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 4.166666666666667,
+      "cpu_percent_max": 6.28,
+      "memory_usage_observed": [
+        "5.355MiB / 31.11GiB",
+        "5.164MiB / 31.11GiB",
+        "5.309MiB / 31.11GiB",
+        "5.199MiB / 31.11GiB",
+        "5.199MiB / 31.11GiB",
+        "5.297MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.9033333333333333,
+      "cpu_percent_max": 1.31,
+      "memory_usage_observed": [
+        "3.391MiB / 31.11GiB",
+        "3.391MiB / 31.11GiB",
+        "3.391MiB / 31.11GiB",
+        "3.391MiB / 31.11GiB",
+        "3.391MiB / 31.11GiB",
+        "3.391MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

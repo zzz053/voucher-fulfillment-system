@@ -1,0 +1,70 @@
+2026-12-06T12:47:09 config --quiet
+2026-12-06T12:47:12 up -d mysql redis memcached
+ Network hmdp-bench-20261206-smoke_default Creating 
+ Volume hmdp-bench-20261206-smoke_redis-data Creating 
+ Volume hmdp-bench-20261206-smoke_mysql-data Creating 
+ Volume hmdp-bench-20261206-smoke_redis-data Created 
+ Volume hmdp-bench-20261206-smoke_mysql-data Created 
+ Network hmdp-bench-20261206-smoke_default Created 
+ Container hmdp-bench-20261206-smoke-redis-1 Creating 
+ Container hmdp-bench-20261206-smoke-mysql-1 Creating 
+ Container hmdp-bench-20261206-smoke-memcached-1 Creating 
+ Container hmdp-bench-20261206-smoke-memcached-1 Created 
+ Container hmdp-bench-20261206-smoke-mysql-1 Created 
+ Container hmdp-bench-20261206-smoke-redis-1 Created 
+ Container hmdp-bench-20261206-smoke-redis-1 Starting 
+ Container hmdp-bench-20261206-smoke-memcached-1 Starting 
+ Container hmdp-bench-20261206-smoke-mysql-1 Starting 
+ Container hmdp-bench-20261206-smoke-redis-1 Started 
+ Container hmdp-bench-20261206-smoke-mysql-1 Started 
+ Container hmdp-bench-20261206-smoke-memcached-1 Started 
+2026-12-06T12:47:12 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:14 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:17 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:19 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:21 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:23 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:26 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:28 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:30 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:32 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+2026-12-06T12:47:35 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+hmdp_benchmark
+2026-12-06T12:47:35 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 1146 (42S02) at line 1: Table 'hmdp_benchmark.tb_shop' doesn't exist
+2026-12-06T12:47:37 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:39 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:42 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+2026-12-06T12:47:44 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+hmdp_benchmark
+2026-12-06T12:47:44 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+2026-12-06T12:47:44 exec -T redis redis-cli HSET login:token:<redacted> id 980001 nickName benchmark
+2
+2026-12-06T12:47:45 stop java java2
+2026-12-06T12:47:45 exec -T redis redis-cli FLUSHDB
+OK
+2026-12-06T12:47:45 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+hmdp_benchmark
+2026-12-06T12:47:45 exec -T -e MYSQL_PWD=benchmark_only mysql mysql -uroot -N hmdp_benchmark
+2026-12-06T12:47:46 exec -T redis redis-cli HSET login:token:<redacted> id 980001 nickName benchmark
+2
+2026-12-06T12:47:47 up -d --no-deps --force-recreate java
+ Volume hmdp-bench-20261206-smoke_uploads Creating 
+ Volume hmdp-bench-20261206-smoke_uploads Created 
+ Container hmdp-bench-20261206-smoke-java-1 Creating 
+ Container hmdp-bench-20261206-smoke-java-1 Created 
+ Container hmdp-bench-20261206-smoke-java-1 Starting 
+ Container hmdp-bench-20261206-smoke-java-1 Started 

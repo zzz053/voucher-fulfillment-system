@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "threads": 32,
+  "duration_seconds": 30,
+  "initial_stock": 100,
+  "users": 200,
+  "seed": 42,
+  "mq": true,
+  "outcomes": {
+    "newly_accepted": 100,
+    "duplicate": 964,
+    "sold_out": 904,
+    "throttled": 0,
+    "business_rejected": 0,
+    "exception": 0
+  },
+  "samples": 1968,
+  "new_admissions_per_second": 3.3333333333333335,
+  "admission_latency_ms": {
+    "0.5": 573,
+    "0.95": 1060,
+    "0.99": 1297
+  },
+  "fulfillment_observed_latency_ms": {
+    "0.5": 12162,
+    "0.95": 17480,
+    "0.99": 17963
+  },
+  "final_facts": {
+    "database_remaining": 0,
+    "formal_orders": 100,
+    "creation_events": 1,
+    "reservation_state": "SUCCESS",
+    "redis_remaining": 0,
+    "pending": 0,
+    "order_id": "668023356200583170",
+    "sampled_at": 1796531540.4885116,
+    "fulfillment_task": "217\tDONE\t0"
+  },
+  "limitations": [
+    "finite inventory scenario, not a maximum capacity test",
+    "newly_accepted labels the first client-observed unique ID; verify admission counts against server metrics",
+    "completion is first observed SUCCESS; includes polling and monitoring overhead",
+    "load generator polls fulfillment concurrently on the same host"
+  ],
+  "rate_limits": {
+    "per_user_per_second": 10,
+    "global_per_second": 1000,
+    "state_query_per_user_per_second": 30
+  }
+}

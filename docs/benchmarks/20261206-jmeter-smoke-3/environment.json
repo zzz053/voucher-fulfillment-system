@@ -1,0 +1,18 @@
+{
+  "project": "hmdp-bench-20261206-smoke",
+  "smoke": true,
+  "application_jar_sha256": "57b0a2681cb88c2a86844600719c448bf02671e376d44a57fc0dd97a7dec438b",
+  "docker_server": "29.9.3",
+  "docker_cpus": 12,
+  "docker_memory": 8137617408,
+  "application_heap": "256m..512m",
+  "application_cpus_per_instance": 2,
+  "jmeter_heap": "256m..768m",
+  "jmeter_version": "5.6.3",
+  "route": "direct Java, no Nginx",
+  "java_version": "openjdk version \"17.0.16\" 2025-07-15\nOpenJDK Runtime Environment Temurin-17.0.16+8 (build 17.0.16+8)\nOpenJDK 64-Bit Server VM Temurin-17.0.16+8 (build 17.0.16+8, mixed mode, sharing)\n",
+  "limitations": [
+    "same host load generator and services compete for resources",
+    "redis baseline uses the same fencing implementation, not a pristine course release"
+  ]
+}

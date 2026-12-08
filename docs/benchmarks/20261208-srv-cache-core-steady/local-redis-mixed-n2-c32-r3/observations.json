@@ -1,0 +1,87 @@
+{
+  "counters": {
+    "cache:jvm:hit": 174014.0,
+    "cache:redis:hit": 13582.0,
+    "cache:mysql:load": 0,
+    "cache:jvm:miss": 13786.0,
+    "cache:redis:miss": 0,
+    "cache:scope:miss": 187800.0,
+    "jvm_gc_pause_seconds_count": 154.0,
+    "jvm_gc_pause_seconds_sum": 1.362
+  },
+  "hit_rates": {
+    "scope": 0.0,
+    "jvm": 0.9265921192758253,
+    "memcache": null,
+    "redis": 1.0
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java2-1": {
+      "samples": 6,
+      "cpu_percent_mean": 205.16833333333335,
+      "cpu_percent_max": 219.11,
+      "memory_usage_observed": [
+        "339MiB / 768MiB",
+        "344.1MiB / 768MiB",
+        "344.5MiB / 768MiB",
+        "349.4MiB / 768MiB",
+        "343.7MiB / 768MiB",
+        "344.3MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 200.44333333333333,
+      "cpu_percent_max": 204.15,
+      "memory_usage_observed": [
+        "330MiB / 768MiB",
+        "335MiB / 768MiB",
+        "345.3MiB / 768MiB",
+        "346.1MiB / 768MiB",
+        "340.3MiB / 768MiB",
+        "341MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 2.4916666666666667,
+      "cpu_percent_max": 7.57,
+      "memory_usage_observed": [
+        "554.2MiB / 31.11GiB",
+        "554.2MiB / 31.11GiB",
+        "556.6MiB / 31.11GiB",
+        "554.2MiB / 31.11GiB",
+        "554.2MiB / 31.11GiB",
+        "554.2MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 6.025,
+      "cpu_percent_max": 8.92,
+      "memory_usage_observed": [
+        "5.984MiB / 31.11GiB",
+        "6.035MiB / 31.11GiB",
+        "5.914MiB / 31.11GiB",
+        "6.031MiB / 31.11GiB",
+        "6.02MiB / 31.11GiB",
+        "5.867MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.02,
+      "cpu_percent_max": 0.02,
+      "memory_usage_observed": [
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB",
+        "1.863MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}

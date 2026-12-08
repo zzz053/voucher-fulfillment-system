@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3"><hashTree>
+<TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Finite campaign admission classification" enabled="true">
+<boolProp name="TestPlan.functional_mode">false</boolProp>
+<elementProp name="TestPlan.user_defined_variables" elementType="Arguments"><collectionProp name="Arguments.arguments"/></elementProp>
+</TestPlan><hashTree>
+<ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Claimers" enabled="true">
+<stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+<elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop"><boolProp name="LoopController.continue_forever">false</boolProp><stringProp name="LoopController.loops">-1</stringProp></elementProp>
+<stringProp name="ThreadGroup.num_threads">${__P(threads,32)}</stringProp><stringProp name="ThreadGroup.ramp_time">3</stringProp>
+<boolProp name="ThreadGroup.scheduler">true</boolProp><stringProp name="ThreadGroup.duration">${__P(duration,30)}</stringProp>
+</ThreadGroup><hashTree>
+<HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST claim" enabled="true">
+<elementProp name="HTTPsampler.Arguments" elementType="Arguments"><collectionProp name="Arguments.arguments"/></elementProp>
+<stringProp name="HTTPSampler.domain">127.0.0.1</stringProp><stringProp name="HTTPSampler.port">18083</stringProp>
+<stringProp name="HTTPSampler.protocol">http</stringProp><stringProp name="HTTPSampler.path">/voucher-order/seckill/940001</stringProp>
+<stringProp name="HTTPSampler.method">POST</stringProp><boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+<boolProp name="HTTPSampler.use_keepalive">true</boolProp><stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+<stringProp name="HTTPSampler.connect_timeout">2000</stringProp><stringProp name="HTTPSampler.response_timeout">5000</stringProp>
+</HTTPSamplerProxy><hashTree>
+<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Isolated user" enabled="true"><collectionProp name="HeaderManager.headers"><elementProp name="authorization" elementType="Header"><stringProp name="Header.name">authorization</stringProp><stringProp name="Header.value">${auth}</stringProp></elementProp></collectionProp></HeaderManager><hashTree/>
+<JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Fixed user population" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script"><![CDATA[
+def rng=vars.getObject('rng')
+if(rng==null){rng=new Random(42L+ctx.getThreadNum());vars.putObject('rng',rng)}
+int userIndex=rng.nextInt(200)
+vars.put('userIndex',String.valueOf(userIndex))
+vars.put('auth',props.getProperty('tokenPrefix')+'-'+userIndex)
+]]></stringProp></JSR223PreProcessor><hashTree/>
+<JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Business outcome, exact order identity" enabled="true"><stringProp name="scriptLanguage">groovy</stringProp><stringProp name="cacheKey">true</stringProp><stringProp name="script"><![CDATA[
+def outcome='exception';vars.put('orderId','')
+try{
+  if(prev.getResponseCode()=='429'){outcome='throttled'}
+  else {
+    def body=new groovy.json.JsonSlurper().parseText(prev.getResponseDataAsString())
+    if(prev.getResponseCode()=='200' && body.success==true && body.data!=null){
+      String orderId=String.valueOf(body.data);vars.put('orderId',orderId)
+      def seen=props.get('acceptedOrders')
+      if(seen==null){synchronized(props){if(props.get('acceptedOrders')==null)props.put('acceptedOrders',new java.util.concurrent.ConcurrentHashMap());seen=props.get('acceptedOrders')}}
+      boolean first=seen.putIfAbsent(orderId,true)==null
+      outcome=first?'newly_accepted':'duplicate'
+      if(first){synchronized(seen){new File(props.getProperty('admissions')).append(groovy.json.JsonOutput.toJson([order_id:orderId,user_index:vars.get('userIndex'),admission_start_ms:prev.getStartTime(),accepted_ms:prev.getEndTime()])+'\n','UTF-8')}}
+    } else if(String.valueOf(body.errorMsg).contains('库存')){outcome='sold_out'}
+    else {outcome='business_rejected'}
+  }
+}catch(Exception ignored){outcome='exception'}
+vars.put('outcome',outcome)
+prev.setSuccessful(outcome=='newly_accepted' || outcome=='duplicate')
+]]></stringProp></JSR223PostProcessor><hashTree/>
+</hashTree></hashTree></hashTree></hashTree></jmeterTestPlan>

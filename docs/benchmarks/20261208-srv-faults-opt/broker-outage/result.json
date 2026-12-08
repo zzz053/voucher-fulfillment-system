@@ -1,0 +1,15 @@
+{
+  "database_remaining": 9,
+  "formal_orders": 1,
+  "creation_events": 1,
+  "reservation_state": "SUCCESS",
+  "redis_remaining": 9,
+  "pending": 0,
+  "group_lag": 0,
+  "order_id": "668842024211841025",
+  "sampled_at": 1796722151.2489066,
+  "fulfillment_task": "620\tDONE\t4",
+  "passed": true,
+  "broker_restart_requested_at": 1796722122.234442,
+  "recovery_seconds": 29.18956732749939
+}

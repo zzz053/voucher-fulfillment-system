@@ -1,0 +1,156 @@
+2026-12-06 13:29:37,305 INFO o.a.j.u.JMeterUtils: Setting Locale to zh_CN
+2026-12-06 13:29:37,342 INFO o.a.j.JMeter: Loading user properties from: D:\tools\apache-jmeter-5.6.3\bin\user.properties
+2026-12-06 13:29:37,343 INFO o.a.j.JMeter: Loading system properties from: D:\tools\apache-jmeter-5.6.3\bin\system.properties
+2026-12-06 13:29:37,343 INFO o.a.j.JMeter: Setting JMeter property: duration=30
+2026-12-06 13:29:37,344 INFO o.a.j.JMeter: Setting JMeter property: threads=32
+2026-12-06 13:29:37,344 INFO o.a.j.JMeter: Setting JMeter property: tokenPrefix=<redacted>
+2026-12-06 13:29:37,344 INFO o.a.j.JMeter: Setting JMeter property: admissions=D:\hm-dianping\docs\benchmarks\20261206-seckill-direct-2\direct\admissions.jsonl
+2026-12-06 13:29:37,344 INFO o.a.j.JMeter: Setting JMeter property: sample_variables=outcome,orderId,userIndex
+2026-12-06 13:29:37,353 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-06 13:29:37,353 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: java.version=17.0.16
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: os.name=Windows 10
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: os.version=10.0
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: Max memory     =805306368
+2026-12-06 13:29:37,354 INFO o.a.j.JMeter: Available Processors =12
+2026-12-06 13:29:37,368 INFO o.a.j.JMeter: Default Locale=中文 (中国)
+2026-12-06 13:29:37,369 INFO o.a.j.JMeter: JMeter  Locale=中文 (中国)
+2026-12-06 13:29:37,369 INFO o.a.j.JMeter: JMeterHome=D:\tools\apache-jmeter-5.6.3
+2026-12-06 13:29:37,369 INFO o.a.j.JMeter: user.dir  =D:\hm-dianping
+2026-12-06 13:29:37,369 INFO o.a.j.JMeter: PWD       =D:\hm-dianping
+2026-12-06 13:29:37,370 INFO o.a.j.JMeter: IP: 198.18.0.1 Name: LAPTOP-I72HU4DJ FullName: LAPTOP-I72HU4DJ
+2026-12-06 13:29:37,395 INFO o.a.j.s.FileServer: Default base='D:\hm-dianping'
+2026-12-06 13:29:37,398 INFO o.a.j.s.FileServer: Set new base='D:\hm-dianping\docs\benchmarks\20261206-seckill-direct-2\direct'
+2026-12-06 13:29:37,596 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-06 13:29:37,618 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-06 13:29:37,621 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-06 13:29:37,625 INFO o.a.j.s.SaveService: Loading file: D:\hm-dianping\docs\benchmarks\20261206-seckill-direct-2\direct\plan.jmx
+2026-12-06 13:29:37,678 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 13:29:37,678 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 13:29:37,678 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 13:29:37,678 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-06 13:29:37,678 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-06 13:29:37,678 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-06 13:29:37,706 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-06 13:29:37,726 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-06 13:29:37,727 INFO o.a.j.s.SampleEvent: List of sample_variables: [outcome, orderId, userIndex]
+2026-12-06 13:29:37,727 INFO o.a.j.s.SampleEvent: List of sample_variables: [outcome, orderId, userIndex]
+2026-12-06 13:29:37,732 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-06 13:29:37,732 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-06 13:29:37,992 INFO o.a.j.JMeter: 正在运行的测试 (1796531377992)
+2026-12-06 13:29:38,005 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Claimers
+2026-12-06 13:29:38,005 INFO o.a.j.e.StandardJMeterEngine: Starting 32 threads for group Claimers.
+2026-12-06 13:29:38,005 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-06 13:29:38,005 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=32 ramp-up=3 delayedStart=false
+2026-12-06 13:29:38,013 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-1
+2026-12-06 13:29:38,028 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-06 13:29:38,028 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-06 13:29:38,105 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-2
+2026-12-06 13:29:38,197 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-3
+2026-12-06 13:29:38,293 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-4
+2026-12-06 13:29:38,385 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-5
+2026-12-06 13:29:38,478 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-6
+2026-12-06 13:29:38,572 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-7
+2026-12-06 13:29:38,667 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-8
+2026-12-06 13:29:38,740 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = LAPTOP-I72HU4DJ
+2026-12-06 13:29:38,747 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-06 13:29:38,749 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-06 13:29:38,749 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-06 13:29:38,749 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-06 13:29:38,749 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-06 13:29:38,759 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-9
+2026-12-06 13:29:38,854 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-10
+2026-12-06 13:29:38,952 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-11
+2026-12-06 13:29:39,050 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-12
+2026-12-06 13:29:39,145 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-13
+2026-12-06 13:29:39,239 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-14
+2026-12-06 13:29:39,330 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-15
+2026-12-06 13:29:39,427 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-16
+2026-12-06 13:29:39,514 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-17
+2026-12-06 13:29:39,610 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-18
+2026-12-06 13:29:39,703 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-19
+2026-12-06 13:29:39,799 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-20
+2026-12-06 13:29:39,892 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-21
+2026-12-06 13:29:39,987 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-22
+2026-12-06 13:29:40,078 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-23
+2026-12-06 13:29:40,174 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-24
+2026-12-06 13:29:40,268 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-25
+2026-12-06 13:29:40,362 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-26
+2026-12-06 13:29:40,455 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-27
+2026-12-06 13:29:40,549 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-28
+2026-12-06 13:29:40,640 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-29
+2026-12-06 13:29:40,737 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-30
+2026-12-06 13:29:40,831 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-31
+2026-12-06 13:29:40,925 INFO o.a.j.t.JMeterThread: Thread started: Claimers 1-32
+2026-12-06 13:30:00,003 INFO o.a.j.r.Summariser: summary +   1379 in 00:00:22 =   62.7/s Avg:   466 Min:    93 Max:  1300 Err:   643 (46.63%) Active: 32 Started: 32 Finished: 0
+2026-12-06 13:30:08,023 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-12
+2026-12-06 13:30:08,023 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-12
+2026-12-06 13:30:08,028 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-30
+2026-12-06 13:30:08,028 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-30
+2026-12-06 13:30:08,040 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-28
+2026-12-06 13:30:08,040 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-28
+2026-12-06 13:30:08,052 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-19
+2026-12-06 13:30:08,052 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-19
+2026-12-06 13:30:08,058 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-3
+2026-12-06 13:30:08,058 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-3
+2026-12-06 13:30:08,071 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-16
+2026-12-06 13:30:08,071 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-16
+2026-12-06 13:30:08,083 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-18
+2026-12-06 13:30:08,084 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-18
+2026-12-06 13:30:08,090 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-27
+2026-12-06 13:30:08,090 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-24
+2026-12-06 13:30:08,090 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-27
+2026-12-06 13:30:08,090 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-24
+2026-12-06 13:30:08,120 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-20
+2026-12-06 13:30:08,120 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-20
+2026-12-06 13:30:08,126 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-17
+2026-12-06 13:30:08,126 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-8
+2026-12-06 13:30:08,126 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-17
+2026-12-06 13:30:08,126 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-8
+2026-12-06 13:30:08,138 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-22
+2026-12-06 13:30:08,138 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-22
+2026-12-06 13:30:08,145 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-9
+2026-12-06 13:30:08,145 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-9
+2026-12-06 13:30:08,169 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-7
+2026-12-06 13:30:08,169 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-7
+2026-12-06 13:30:08,175 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-31
+2026-12-06 13:30:08,175 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-31
+2026-12-06 13:30:08,187 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-4
+2026-12-06 13:30:08,187 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-4
+2026-12-06 13:30:08,193 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-15
+2026-12-06 13:30:08,193 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-15
+2026-12-06 13:30:08,218 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-23
+2026-12-06 13:30:08,218 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-23
+2026-12-06 13:30:08,230 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-25
+2026-12-06 13:30:08,230 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-25
+2026-12-06 13:30:08,236 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-10
+2026-12-06 13:30:08,236 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-1
+2026-12-06 13:30:08,236 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-10
+2026-12-06 13:30:08,236 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-1
+2026-12-06 13:30:08,242 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-5
+2026-12-06 13:30:08,243 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-5
+2026-12-06 13:30:08,249 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-11
+2026-12-06 13:30:08,249 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-11
+2026-12-06 13:30:08,261 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-2
+2026-12-06 13:30:08,261 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-14
+2026-12-06 13:30:08,261 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-2
+2026-12-06 13:30:08,261 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-14
+2026-12-06 13:30:08,268 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-21
+2026-12-06 13:30:08,268 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-21
+2026-12-06 13:30:08,274 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-6
+2026-12-06 13:30:08,274 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-29
+2026-12-06 13:30:08,274 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-13
+2026-12-06 13:30:08,274 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-29
+2026-12-06 13:30:08,274 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-13
+2026-12-06 13:30:08,274 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-6
+2026-12-06 13:30:08,278 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-26
+2026-12-06 13:30:08,278 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-26
+2026-12-06 13:30:08,285 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Claimers 1-32
+2026-12-06 13:30:08,286 INFO o.a.j.t.JMeterThread: Thread finished: Claimers 1-32
+2026-12-06 13:30:08,286 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-06 13:30:08,289 INFO o.a.j.r.Summariser: summary +    748 in 00:00:08 =   90.3/s Avg:   357 Min:   111 Max:   697 Err:   358 (47.86%) Active: 0 Started: 32 Finished: 32
+2026-12-06 13:30:08,289 INFO o.a.j.r.Summariser: summary =   2127 in 00:00:30 =   70.2/s Avg:   427 Min:    93 Max:  1300 Err:  1001 (47.06%)

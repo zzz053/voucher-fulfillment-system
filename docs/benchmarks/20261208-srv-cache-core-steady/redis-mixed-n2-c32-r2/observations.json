@@ -1,0 +1,84 @@
+{
+  "counters": {
+    "cache:redis:hit": 156162.0,
+    "cache:mysql:load": 0,
+    "cache:redis:miss": 0,
+    "jvm_gc_pause_seconds_count": 147.0,
+    "jvm_gc_pause_seconds_sum": 1.089
+  },
+  "hit_rates": {
+    "scope": null,
+    "jvm": null,
+    "memcache": null,
+    "redis": 1.0
+  },
+  "resources": {
+    "hmdp-bench-srv-20261208-java-1": {
+      "samples": 6,
+      "cpu_percent_mean": 203.69666666666666,
+      "cpu_percent_max": 218.07,
+      "memory_usage_observed": [
+        "346.2MiB / 768MiB",
+        "350.9MiB / 768MiB",
+        "355MiB / 768MiB",
+        "357.1MiB / 768MiB",
+        "358.7MiB / 768MiB",
+        "359.5MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-java2-1": {
+      "samples": 6,
+      "cpu_percent_mean": 201.24333333333334,
+      "cpu_percent_max": 209.61,
+      "memory_usage_observed": [
+        "338MiB / 768MiB",
+        "337.3MiB / 768MiB",
+        "343.9MiB / 768MiB",
+        "344.6MiB / 768MiB",
+        "347.6MiB / 768MiB",
+        "349.1MiB / 768MiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-mysql-1": {
+      "samples": 6,
+      "cpu_percent_mean": 2.7933333333333334,
+      "cpu_percent_max": 7.69,
+      "memory_usage_observed": [
+        "533.4MiB / 31.11GiB",
+        "533.4MiB / 31.11GiB",
+        "533.3MiB / 31.11GiB",
+        "533.3MiB / 31.11GiB",
+        "533.3MiB / 31.11GiB",
+        "533.3MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-redis-1": {
+      "samples": 6,
+      "cpu_percent_mean": 17.708333333333336,
+      "cpu_percent_max": 18.92,
+      "memory_usage_observed": [
+        "5.672MiB / 31.11GiB",
+        "6.004MiB / 31.11GiB",
+        "5.734MiB / 31.11GiB",
+        "5.883MiB / 31.11GiB",
+        "5.879MiB / 31.11GiB",
+        "5.848MiB / 31.11GiB"
+      ]
+    },
+    "hmdp-bench-srv-20261208-memcached-1": {
+      "samples": 6,
+      "cpu_percent_mean": 0.021666666666666667,
+      "cpu_percent_max": 0.03,
+      "memory_usage_observed": [
+        "1.852MiB / 31.11GiB",
+        "1.852MiB / 31.11GiB",
+        "1.852MiB / 31.11GiB",
+        "1.852MiB / 31.11GiB",
+        "1.852MiB / 31.11GiB",
+        "1.852MiB / 31.11GiB"
+      ]
+    }
+  },
+  "counter_window": "approximately measurement-start scrape to final scrape; not exactly the JTL window",
+  "start_phase": "measurement-start"
+}
